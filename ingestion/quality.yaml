@@ -1,0 +1,39 @@
+source:
+  type: TestSuite
+  serviceName: trino_federation
+  sourceConfig:
+    config:
+      type: TestSuite
+      entityFullyQualifiedName: trino_federation.iceberg.gold.orders_enriched
+processor:
+  type: orm-test-runner
+  config:
+    forceUpdate: true
+    testCases:
+      - name: unique_order_id
+        testDefinitionName: columnValuesToBeUnique
+        columnName: order_id
+      - name: customer_required
+        testDefinitionName: columnValuesToBeNotNull
+        columnName: customer_id
+      - name: customer_country_required
+        testDefinitionName: columnValuesToBeNotNull
+        columnName: country
+      - name: nonnegative_amount
+        testDefinitionName: columnValuesToBeBetween
+        columnName: amount
+        parameterValues:
+          - name: minValue
+            value: '0'
+          - name: maxValue
+            value: '1000000'
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  loggerLevel: INFO
+  openMetadataServerConfig:
+    hostPort: http://openmetadata:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: ${OM_JWT}

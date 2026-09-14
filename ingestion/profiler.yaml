@@ -1,0 +1,25 @@
+source:
+  type: trino
+  serviceName: trino_federation
+  sourceConfig:
+    config:
+      type: Profiler
+      databaseFilterPattern:
+        includes: ['^iceberg$']
+      schemaFilterPattern:
+        includes: ['^gold$']
+      tableFilterPattern:
+        includes: ['^orders_enriched$']
+processor:
+  type: orm-profiler
+  config: {}
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  loggerLevel: INFO
+  openMetadataServerConfig:
+    hostPort: http://openmetadata:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: ${OM_JWT}

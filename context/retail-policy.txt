@@ -1,0 +1,37 @@
+Retail Gold Revenue Policy — synthetic federation fixture
+
+Domain: Retail
+Data product: RetailGoldRevenue
+Consumer-facing owner: Analytics Producers
+
+Order applications write raw data to MySQL commerce.orders. Customer applications
+write raw data to PostgreSQL operations.crm.customers. Commerce Producers and CRM
+Producers own those sources respectively.
+
+Trino reads mysql.commerce.orders and postgres.crm.customers, joins them on
+customer_id, and writes iceberg.gold.orders_enriched. A left join preserves orders
+without matching CRM customers so that data quality checks can detect them.
+Trino then aggregates completed orders into iceberg.gold.daily_revenue.
+
+Recognized revenue is the sum of completed order amounts. Pending and cancelled
+orders are excluded. All amounts are Singapore dollars (SGD); country is the
+customer country, not the currency. The baseline has six orders and revenue 430.
+
+Gold order IDs must be unique, customer IDs and joined countries must be non-null,
+and amounts must be non-negative. The source-defect example inserts order 107 with
+customer 999 and amount -10; gold checks fail after the next transformation.
+
+Gold is refreshed in explicit batches by Trino. New operational writes do not
+appear in Iceberg until the transformation runs. The example new order 108 adds
+SGD 25, bringing baseline revenue to 455 after refresh. Repeated refreshes replace
+gold snapshots without duplicating orders. The two gold tables commit separately.
+
+Customer email is personal data and is intentionally omitted from gold tables.
+All fixture email values use example.test and identify no real customers.
+
+OpenMetadata service: trino_federation
+Gold order FQN: trino_federation.iceberg.gold.orders_enriched
+Revenue FQN: trino_federation.iceberg.gold.daily_revenue
+
+Iceberg data and metadata files live in the warehouse bucket in MinIO. A separate
+PostgreSQL iceberg_catalog database stores catalog pointers, not gold data rows.

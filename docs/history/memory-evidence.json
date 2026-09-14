@@ -1,0 +1,196 @@
+{
+  "checkedAt": "2026-09-14T02:23:37.937360+00:00",
+  "versions": {
+    "trino": "483",
+    "openmetadataServer": "2.0.1",
+    "ingestionImage": "2.0.1",
+    "ingestionClient": "2.0.1.0"
+  },
+  "tables": [
+    {
+      "fullyQualifiedName": "trino_lab.lab.retail.customers",
+      "columnCount": 3,
+      "owner": "retail_producers",
+      "domain": "Retail",
+      "dataProduct": "RetailRevenue"
+    },
+    {
+      "fullyQualifiedName": "trino_lab.lab.retail.orders",
+      "columnCount": 5,
+      "owner": "retail_producers",
+      "domain": "Retail",
+      "dataProduct": "RetailRevenue"
+    },
+    {
+      "fullyQualifiedName": "trino_lab.lab.retail.daily_revenue",
+      "columnCount": 3,
+      "owner": "retail_producers",
+      "domain": "Retail",
+      "dataProduct": "RetailRevenue"
+    }
+  ],
+  "ordersProfile": {
+    "timestamp": 1789352400717,
+    "columnCount": 5.0,
+    "rowCount": 3.0,
+    "profileSampleType": "PERCENTAGE"
+  },
+  "qualityTransitions": {
+    "baseline": [
+      {
+        "test": "unique_order_id",
+        "status": "Success",
+        "timestamp": 1789352056102
+      },
+      {
+        "test": "customer_required",
+        "status": "Success",
+        "timestamp": 1789352056213
+      },
+      {
+        "test": "nonnegative_amount",
+        "status": "Success",
+        "timestamp": 1789352056266
+      }
+    ],
+    "failed": [
+      {
+        "test": "unique_order_id",
+        "status": "Failed",
+        "timestamp": 1789352127088
+      },
+      {
+        "test": "customer_required",
+        "status": "Failed",
+        "timestamp": 1789352126959
+      },
+      {
+        "test": "nonnegative_amount",
+        "status": "Failed",
+        "timestamp": 1789352127021
+      }
+    ],
+    "recovered": [
+      {
+        "test": "unique_order_id",
+        "status": "Success",
+        "timestamp": 1789352219872
+      },
+      {
+        "test": "customer_required",
+        "status": "Success",
+        "timestamp": 1789352219712
+      },
+      {
+        "test": "nonnegative_amount",
+        "status": "Success",
+        "timestamp": 1789352219792
+      }
+    ]
+  },
+  "contractTransitions": {
+    "baseline": {
+      "id": "3a637aa8-5d8d-439c-baa5-9d9abf5bf468",
+      "dataContractFQN": "trino_lab.lab.retail.orders.dataContract_retail_orders_v1",
+      "timestamp": 1789352357950,
+      "contractExecutionStatus": "Success",
+      "schemaValidation": {
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "failedFields": [],
+        "duplicateFields": [],
+        "typeMismatchFields": []
+      },
+      "semanticsValidation": {
+        "passed": 1,
+        "failed": 0,
+        "total": 1,
+        "failedRules": []
+      },
+      "qualityValidation": {
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "qualityScore": 100.0
+      }
+    },
+    "failed": {
+      "id": "f72f5fd8-b78f-4b38-bb25-40fb0011bbfd",
+      "dataContractFQN": "trino_lab.lab.retail.orders.dataContract_retail_orders_v1",
+      "timestamp": 1789352377578,
+      "contractExecutionStatus": "Failed",
+      "schemaValidation": {
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "failedFields": [],
+        "duplicateFields": [],
+        "typeMismatchFields": []
+      },
+      "semanticsValidation": {
+        "passed": 1,
+        "failed": 0,
+        "total": 1,
+        "failedRules": []
+      },
+      "qualityValidation": {
+        "passed": 0,
+        "failed": 3,
+        "total": 3,
+        "qualityScore": 0.0
+      }
+    },
+    "recovered": {
+      "id": "96ff0808-693d-42ed-ac0d-dce174323eac",
+      "dataContractFQN": "trino_lab.lab.retail.orders.dataContract_retail_orders_v1",
+      "timestamp": 1789352581037,
+      "contractExecutionStatus": "Success",
+      "schemaValidation": {
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "failedFields": [],
+        "duplicateFields": [],
+        "typeMismatchFields": []
+      },
+      "semanticsValidation": {
+        "passed": 1,
+        "failed": 0,
+        "total": 1,
+        "failedRules": []
+      },
+      "qualityValidation": {
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "qualityScore": 100.0
+      }
+    }
+  },
+  "lineageSource": "QueryLineage",
+  "tableLineageEdgeCount": 2,
+  "columnLineage": [
+    {
+      "fromColumns": [
+        "trino_lab.lab.retail.orders.amount"
+      ],
+      "toColumn": "trino_lab.lab.retail.daily_revenue.revenue"
+    },
+    {
+      "fromColumns": [
+        "trino_lab.lab.retail.orders.ordered_at"
+      ],
+      "toColumn": "trino_lab.lab.retail.daily_revenue.revenue_date"
+    },
+    {
+      "fromColumns": [
+        "trino_lab.lab.retail.customers.country"
+      ],
+      "toColumn": "trino_lab.lab.retail.daily_revenue.country"
+    }
+  ],
+  "emailTag": "LabSensitivity.Personal",
+  "revenueGlossary": "RetailMetrics.RecognizedRevenue",
+  "searchVerified": true
+}

@@ -1,0 +1,4 @@
+adjustment_id,order_id,adjustment_cents,reason
+ adj-001 ,101,-1500, goodwill refund 
+adj-002,102,-500, promotion 
+adj-003,104,250, delivery fee 

@@ -1,0 +1,23 @@
+Trino + OpenMetadata video demo
+
+Open index.html or play trino-openmetadata-demo-voiceover.mp4 to review the video.
+
+The video is 4 minutes 29 seconds, 1920x1080 at 30 fps, with English captions.
+It has English AI-generated narration (Kokoro Heart), synchronized to the scenes.
+There is no background music. narration.en.wav is the separate audio master.
+
+For YouTube:
+1. Upload trino-openmetadata-demo-voiceover.mp4.
+2. Use the suggested title and description in youtube-description.txt.
+3. Add thumbnail.png as the custom thumbnail.
+4. Optionally upload captions.en.srt as timed English subtitles. Captions are
+   already visible in the video; enabling both can display duplicate captions.
+5. Review the video and choose the desired visibility in YouTube Studio.
+
+The footage shows the real running OpenMetadata UI. Terminal cards use fresh
+command output. Long ingestion waits are edited out. All data is synthetic.
+
+recording-evidence.json contains the observed scenario results. video-info.json
+contains export properties. transcript.md contains the narration script. narration-timing.json records cue timing.
+
+This package has not been uploaded to YouTube.

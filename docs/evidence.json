@@ -1,0 +1,1162 @@
+{
+  "checkedAt": "2026-09-14T03:14:33.911433+00:00",
+  "scenarioStartedAt": "2026-09-14T03:08:09.313340+00:00",
+  "scenarioCompletedAt": "2026-09-14T03:13:49.922578+00:00",
+  "versions": {
+    "trino": "483",
+    "openmetadataServer": {
+      "version": "2.0.1",
+      "revision": "bf621b166ec12e8c99fcb1c1443442723386fa41",
+      "timestamp": 1788325475480
+    },
+    "ingestionImage": "2.0.1",
+    "ingestionClient": "2.0.1.0"
+  },
+  "fileSHA256": {
+    "lab.py": "821b04ee9a593b1af7019d936511bcc578740586dc3453f6d1476bc96f950ced",
+    "compose.yaml": "a475ddd12e6f5a801fc67417839010751660b322b2499e5518d036990c9d61f5",
+    "sql/transform.sql": "ec75450db07ca751ae2eb4b2438ee8b38173f46bfe6d3258805a643a4b4b3b2a",
+    "sql/check.sql": "fba567a95899dce4fd842d0855af2f66edb1fd4a5051bc7476dd456d10c2982d",
+    "ingestion/metadata.yaml": "07cbd0137810afba92936d17ea684ea5790646ab2cbfe0d969bdf4d8e507411d",
+    "ingestion/profiler.yaml": "b7325fa576877bee70004067e69595ac492df1af2fd3e1734633ce33541fa18e",
+    "ingestion/quality.yaml": "540f657ee6a874cf3d5f05a53a595648bc3dea0b4b02af4f3d57dc1ddc522215",
+    "ingestion/lineage.yaml": "8ec994adfbb5f007e3702de4dc9f5f0c12bf0e930c4f2cd167713625e378c358"
+  },
+  "services": [
+    {
+      "Service": "elasticsearch",
+      "Image": "docker.elastic.co/elasticsearch/elasticsearch:9.3.0",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "ingestion",
+      "Image": "docker.getcollate.io/openmetadata/ingestion:2.0.1",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "migrate",
+      "Image": "docker.getcollate.io/openmetadata/server:2.0.1",
+      "State": "exited",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "minio",
+      "Image": "minio/minio:RELEASE.2025-04-22T22-12-26Z",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "minio-init",
+      "Image": "docker.getcollate.io/openmetadata/ingestion:2.0.1",
+      "State": "exited",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "mysql",
+      "Image": "docker.getcollate.io/openmetadata/db:2.0.1",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "mysql-source",
+      "Image": "mysql:8.4.6",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "openmetadata",
+      "Image": "docker.getcollate.io/openmetadata/server:2.0.1",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "postgres-source",
+      "Image": "postgres:17.6-alpine",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "trino",
+      "Image": "trinodb/trino:483",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    }
+  ],
+  "finalState": "baseline",
+  "catalogs": [
+    "iceberg",
+    "mysql",
+    "postgres",
+    "system"
+  ],
+  "tables": [
+    {
+      "id": "f4240e22-3908-4b13-a3a0-d308620dae36",
+      "fqn": "trino_federation.mysql.commerce.orders",
+      "type": "Regular",
+      "owners": [
+        "commerce_producers"
+      ],
+      "domains": [
+        "Retail"
+      ],
+      "dataProducts": [],
+      "tags": [
+        "DataLayer.Raw"
+      ]
+    },
+    {
+      "id": "b66631ea-a134-4dfa-b24e-55e97ad8ac23",
+      "fqn": "trino_federation.postgres.crm.customers",
+      "type": "Regular",
+      "owners": [
+        "crm_producers"
+      ],
+      "domains": [
+        "Retail"
+      ],
+      "dataProducts": [],
+      "tags": [
+        "DataLayer.Raw"
+      ]
+    },
+    {
+      "id": "e639f002-5264-4564-aeb6-240061efc04a",
+      "fqn": "trino_federation.iceberg.gold.orders_enriched",
+      "type": "Iceberg",
+      "owners": [
+        "analytics_producers"
+      ],
+      "domains": [
+        "Retail"
+      ],
+      "dataProducts": [
+        "RetailGoldRevenue"
+      ],
+      "tags": [
+        "DataLayer.Gold"
+      ]
+    },
+    {
+      "id": "03a811bc-83bd-4767-a304-4003b7223775",
+      "fqn": "trino_federation.iceberg.gold.daily_revenue",
+      "type": "Iceberg",
+      "owners": [
+        "analytics_producers"
+      ],
+      "domains": [
+        "Retail"
+      ],
+      "dataProducts": [
+        "RetailGoldRevenue"
+      ],
+      "tags": [
+        "DataLayer.Gold",
+        "RetailMetrics.RecognizedRevenue"
+      ]
+    }
+  ],
+  "emailTag": "LabSensitivity.Personal",
+  "emailExcludedFromGold": true,
+  "contractId": "c4507711-7538-4af1-838d-393c81d3d872",
+  "contractIdentityPreserved": true,
+  "tableIdentitiesPreserved": true,
+  "newOrderBeforeRefresh": {
+    "source_orders": 7,
+    "gold_orders": 6,
+    "revenue_sgd": "430.00"
+  },
+  "sourceDefectBeforeRefresh": {
+    "source_orders": 7,
+    "gold_orders": 6,
+    "revenue_sgd": "430.00"
+  },
+  "idempotencyVerified": true,
+  "restartPersistenceVerified": true,
+  "restartComparedFields": [
+    "goldDataFiles",
+    "revenueDataFiles",
+    "goldSnapshots",
+    "revenueSnapshots",
+    "revenueRows",
+    "tables",
+    "contract"
+  ],
+  "sourceWriteDenials": {
+    "mysql": {
+      "exitCode": 1,
+      "error": "ERROR 1142 (42000) at line 1: UPDATE command denied to user 'trino_reader'@'localhost' for table 'orders'"
+    },
+    "postgres": {
+      "exitCode": 1,
+      "error": "ERROR:  permission denied for table customers"
+    }
+  },
+  "states": {
+    "baseline": {
+      "checkedAtEpochSeconds": 1789355299.3270369,
+      "sourceOrderCount": 6,
+      "goldOrderCount": 6,
+      "revenueSGD": "430.00",
+      "revenueRows": [
+        {
+          "revenue_date": "2026-09-01",
+          "country": "GB",
+          "revenue": "80.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-01",
+          "country": "SG",
+          "revenue": "120.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "SG",
+          "revenue": "230.00",
+          "completed_orders": 2
+        }
+      ],
+      "goldDefects": {
+        "duplicate_ids": 0,
+        "missing_customer_ids": 0,
+        "unmatched_customers": 0,
+        "negative_amounts": 0
+      },
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "qualityTimestamps": {
+        "unique_order_id": 1789354805083,
+        "customer_required": 1789354804935,
+        "customer_country_required": 1789354804842,
+        "nonnegative_amount": 1789354804990
+      },
+      "ordersProfile": {
+        "timestamp": 1789354790950,
+        "columnCount": 7.0,
+        "rowCount": 6.0,
+        "profileSampleType": "PERCENTAGE"
+      },
+      "searchVerified": true,
+      "contract": {
+        "id": "78881515-7703-46cf-9830-6e0aa555b03e",
+        "dataContractFQN": "trino_federation.iceberg.gold.orders_enriched.dataContract_retail_gold_orders_v1",
+        "timestamp": 1789354802252,
+        "contractExecutionStatus": "Success",
+        "schemaValidation": {
+          "passed": 7,
+          "failed": 0,
+          "total": 7,
+          "failedFields": [],
+          "duplicateFields": [],
+          "typeMismatchFields": []
+        },
+        "semanticsValidation": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "failedRules": []
+        },
+        "qualityValidation": {
+          "passed": 4,
+          "failed": 0,
+          "total": 4,
+          "qualityScore": 100.0
+        }
+      },
+      "snapshotCounts": {
+        "orders_enriched": 6,
+        "daily_revenue": 7
+      }
+    },
+    "updated": {
+      "checkedAtEpochSeconds": 1789355408.2214823,
+      "sourceOrderCount": 7,
+      "goldOrderCount": 7,
+      "revenueSGD": "455.00",
+      "revenueRows": [
+        {
+          "revenue_date": "2026-09-01",
+          "country": "GB",
+          "revenue": "80.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-01",
+          "country": "SG",
+          "revenue": "120.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "GB",
+          "revenue": "25.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "SG",
+          "revenue": "230.00",
+          "completed_orders": 2
+        }
+      ],
+      "goldDefects": {
+        "duplicate_ids": 0,
+        "missing_customer_ids": 0,
+        "unmatched_customers": 0,
+        "negative_amounts": 0
+      },
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "qualityTimestamps": {
+        "unique_order_id": 1789355385477,
+        "customer_required": 1789355385360,
+        "customer_country_required": 1789355385295,
+        "nonnegative_amount": 1789355385402
+      },
+      "ordersProfile": {
+        "timestamp": 1789355372166,
+        "columnCount": 7.0,
+        "rowCount": 7.0,
+        "profileSampleType": "PERCENTAGE"
+      },
+      "searchVerified": true,
+      "contract": {
+        "id": "51622d41-8237-4731-9375-fc2ec84a6c16",
+        "dataContractFQN": "trino_federation.iceberg.gold.orders_enriched.dataContract_retail_gold_orders_v1",
+        "timestamp": 1789355382513,
+        "contractExecutionStatus": "Success",
+        "schemaValidation": {
+          "passed": 7,
+          "failed": 0,
+          "total": 7,
+          "failedFields": [],
+          "duplicateFields": [],
+          "typeMismatchFields": []
+        },
+        "semanticsValidation": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "failedRules": []
+        },
+        "qualityValidation": {
+          "passed": 4,
+          "failed": 0,
+          "total": 4,
+          "qualityScore": 100.0
+        }
+      },
+      "snapshotCounts": {
+        "orders_enriched": 7,
+        "daily_revenue": 8
+      }
+    },
+    "updated-repeat": {
+      "checkedAtEpochSeconds": 1789355456.6081605,
+      "sourceOrderCount": 7,
+      "goldOrderCount": 7,
+      "revenueSGD": "455.00",
+      "revenueRows": [
+        {
+          "revenue_date": "2026-09-01",
+          "country": "GB",
+          "revenue": "80.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-01",
+          "country": "SG",
+          "revenue": "120.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "GB",
+          "revenue": "25.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "SG",
+          "revenue": "230.00",
+          "completed_orders": 2
+        }
+      ],
+      "goldDefects": {
+        "duplicate_ids": 0,
+        "missing_customer_ids": 0,
+        "unmatched_customers": 0,
+        "negative_amounts": 0
+      },
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "qualityTimestamps": {
+        "unique_order_id": 1789355433539,
+        "customer_required": 1789355433429,
+        "customer_country_required": 1789355433367,
+        "nonnegative_amount": 1789355433470
+      },
+      "ordersProfile": {
+        "timestamp": 1789355421167,
+        "columnCount": 7.0,
+        "rowCount": 7.0,
+        "profileSampleType": "PERCENTAGE"
+      },
+      "searchVerified": true,
+      "contract": {
+        "id": "5ed25cc7-af29-4efc-98d1-2355f8b53009",
+        "dataContractFQN": "trino_federation.iceberg.gold.orders_enriched.dataContract_retail_gold_orders_v1",
+        "timestamp": 1789355431257,
+        "contractExecutionStatus": "Success",
+        "schemaValidation": {
+          "passed": 7,
+          "failed": 0,
+          "total": 7,
+          "failedFields": [],
+          "duplicateFields": [],
+          "typeMismatchFields": []
+        },
+        "semanticsValidation": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "failedRules": []
+        },
+        "qualityValidation": {
+          "passed": 4,
+          "failed": 0,
+          "total": 4,
+          "qualityScore": 100.0
+        }
+      },
+      "snapshotCounts": {
+        "orders_enriched": 8,
+        "daily_revenue": 9
+      }
+    },
+    "reset-before-defect": {
+      "checkedAtEpochSeconds": 1789355507.0753126,
+      "sourceOrderCount": 6,
+      "goldOrderCount": 6,
+      "revenueSGD": "430.00",
+      "revenueRows": [
+        {
+          "revenue_date": "2026-09-01",
+          "country": "GB",
+          "revenue": "80.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-01",
+          "country": "SG",
+          "revenue": "120.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "SG",
+          "revenue": "230.00",
+          "completed_orders": 2
+        }
+      ],
+      "goldDefects": {
+        "duplicate_ids": 0,
+        "missing_customer_ids": 0,
+        "unmatched_customers": 0,
+        "negative_amounts": 0
+      },
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "qualityTimestamps": {
+        "unique_order_id": 1789355484692,
+        "customer_required": 1789355484561,
+        "customer_country_required": 1789355484498,
+        "nonnegative_amount": 1789355484602
+      },
+      "ordersProfile": {
+        "timestamp": 1789355470072,
+        "columnCount": 7.0,
+        "rowCount": 6.0,
+        "profileSampleType": "PERCENTAGE"
+      },
+      "searchVerified": true,
+      "contract": {
+        "id": "058610b9-f477-4ae8-856c-a6177d3298d2",
+        "dataContractFQN": "trino_federation.iceberg.gold.orders_enriched.dataContract_retail_gold_orders_v1",
+        "timestamp": 1789355481446,
+        "contractExecutionStatus": "Success",
+        "schemaValidation": {
+          "passed": 7,
+          "failed": 0,
+          "total": 7,
+          "failedFields": [],
+          "duplicateFields": [],
+          "typeMismatchFields": []
+        },
+        "semanticsValidation": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "failedRules": []
+        },
+        "qualityValidation": {
+          "passed": 4,
+          "failed": 0,
+          "total": 4,
+          "qualityScore": 100.0
+        }
+      },
+      "snapshotCounts": {
+        "orders_enriched": 9,
+        "daily_revenue": 10
+      }
+    },
+    "broken": {
+      "checkedAtEpochSeconds": 1789355557.1669362,
+      "sourceOrderCount": 7,
+      "goldOrderCount": 7,
+      "revenueSGD": "420.00",
+      "revenueRows": [
+        {
+          "revenue_date": "2026-09-01",
+          "country": "GB",
+          "revenue": "80.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-01",
+          "country": "SG",
+          "revenue": "120.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "SG",
+          "revenue": "230.00",
+          "completed_orders": 2
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": null,
+          "revenue": "-10.00",
+          "completed_orders": 1
+        }
+      ],
+      "goldDefects": {
+        "duplicate_ids": 0,
+        "missing_customer_ids": 0,
+        "unmatched_customers": 1,
+        "negative_amounts": 1
+      },
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Failed",
+        "nonnegative_amount": "Failed"
+      },
+      "qualityTimestamps": {
+        "unique_order_id": 1789355533453,
+        "customer_required": 1789355533329,
+        "customer_country_required": 1789355533268,
+        "nonnegative_amount": 1789355533380
+      },
+      "ordersProfile": {
+        "timestamp": 1789355521067,
+        "columnCount": 7.0,
+        "rowCount": 7.0,
+        "profileSampleType": "PERCENTAGE"
+      },
+      "searchVerified": true,
+      "contract": {
+        "id": "f3890830-997e-441c-95e6-af2045d9a72c",
+        "dataContractFQN": "trino_federation.iceberg.gold.orders_enriched.dataContract_retail_gold_orders_v1",
+        "timestamp": 1789355531960,
+        "contractExecutionStatus": "Failed",
+        "schemaValidation": {
+          "passed": 7,
+          "failed": 0,
+          "total": 7,
+          "failedFields": [],
+          "duplicateFields": [],
+          "typeMismatchFields": []
+        },
+        "semanticsValidation": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "failedRules": []
+        },
+        "qualityValidation": {
+          "passed": 2,
+          "failed": 2,
+          "total": 4,
+          "qualityScore": 50.0
+        }
+      },
+      "snapshotCounts": {
+        "orders_enriched": 10,
+        "daily_revenue": 11
+      }
+    },
+    "recovered": {
+      "checkedAtEpochSeconds": 1789355605.9993684,
+      "sourceOrderCount": 6,
+      "goldOrderCount": 6,
+      "revenueSGD": "430.00",
+      "revenueRows": [
+        {
+          "revenue_date": "2026-09-01",
+          "country": "GB",
+          "revenue": "80.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-01",
+          "country": "SG",
+          "revenue": "120.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "SG",
+          "revenue": "230.00",
+          "completed_orders": 2
+        }
+      ],
+      "goldDefects": {
+        "duplicate_ids": 0,
+        "missing_customer_ids": 0,
+        "unmatched_customers": 0,
+        "negative_amounts": 0
+      },
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "qualityTimestamps": {
+        "unique_order_id": 1789355582580,
+        "customer_required": 1789355582449,
+        "customer_country_required": 1789355582392,
+        "nonnegative_amount": 1789355582515
+      },
+      "ordersProfile": {
+        "timestamp": 1789355570184,
+        "columnCount": 7.0,
+        "rowCount": 6.0,
+        "profileSampleType": "PERCENTAGE"
+      },
+      "searchVerified": true,
+      "contract": {
+        "id": "cd8f1c46-c32f-4bc2-9120-bdd179e6ff9f",
+        "dataContractFQN": "trino_federation.iceberg.gold.orders_enriched.dataContract_retail_gold_orders_v1",
+        "timestamp": 1789355580498,
+        "contractExecutionStatus": "Success",
+        "schemaValidation": {
+          "passed": 7,
+          "failed": 0,
+          "total": 7,
+          "failedFields": [],
+          "duplicateFields": [],
+          "typeMismatchFields": []
+        },
+        "semanticsValidation": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "failedRules": []
+        },
+        "qualityValidation": {
+          "passed": 4,
+          "failed": 0,
+          "total": 4,
+          "qualityScore": 100.0
+        }
+      },
+      "snapshotCounts": {
+        "orders_enriched": 11,
+        "daily_revenue": 12
+      }
+    },
+    "after-restart": {
+      "checkedAtEpochSeconds": 1789355629.909874,
+      "sourceOrderCount": 6,
+      "goldOrderCount": 6,
+      "revenueSGD": "430.00",
+      "revenueRows": [
+        {
+          "revenue_date": "2026-09-01",
+          "country": "GB",
+          "revenue": "80.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-01",
+          "country": "SG",
+          "revenue": "120.00",
+          "completed_orders": 1
+        },
+        {
+          "revenue_date": "2026-09-02",
+          "country": "SG",
+          "revenue": "230.00",
+          "completed_orders": 2
+        }
+      ],
+      "goldDefects": {
+        "duplicate_ids": 0,
+        "missing_customer_ids": 0,
+        "unmatched_customers": 0,
+        "negative_amounts": 0
+      },
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "qualityTimestamps": {
+        "unique_order_id": 1789355582580,
+        "customer_required": 1789355582449,
+        "customer_country_required": 1789355582392,
+        "nonnegative_amount": 1789355582515
+      },
+      "ordersProfile": {
+        "timestamp": 1789355570184,
+        "columnCount": 7.0,
+        "rowCount": 6.0,
+        "profileSampleType": "PERCENTAGE"
+      },
+      "searchVerified": true,
+      "contract": {
+        "id": "cd8f1c46-c32f-4bc2-9120-bdd179e6ff9f",
+        "dataContractFQN": "trino_federation.iceberg.gold.orders_enriched.dataContract_retail_gold_orders_v1",
+        "timestamp": 1789355580498,
+        "contractExecutionStatus": "Success",
+        "schemaValidation": {
+          "passed": 7,
+          "failed": 0,
+          "total": 7,
+          "failedFields": [],
+          "duplicateFields": [],
+          "typeMismatchFields": []
+        },
+        "semanticsValidation": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "failedRules": []
+        },
+        "qualityValidation": {
+          "passed": 4,
+          "failed": 0,
+          "total": 4,
+          "qualityScore": 100.0
+        }
+      },
+      "snapshotCounts": {
+        "orders_enriched": 11,
+        "daily_revenue": 12
+      }
+    }
+  },
+  "lineageSource": "QueryLineage",
+  "tableLineage": [
+    [
+      "trino_federation.iceberg.gold.orders_enriched",
+      "trino_federation.iceberg.gold.daily_revenue"
+    ],
+    [
+      "trino_federation.mysql.commerce.orders",
+      "trino_federation.iceberg.gold.orders_enriched"
+    ],
+    [
+      "trino_federation.postgres.crm.customers",
+      "trino_federation.iceberg.gold.orders_enriched"
+    ]
+  ],
+  "columnLineage": [
+    [
+      "trino_federation.iceberg.gold.orders_enriched.amount",
+      "trino_federation.iceberg.gold.daily_revenue.revenue"
+    ],
+    [
+      "trino_federation.iceberg.gold.orders_enriched.country",
+      "trino_federation.iceberg.gold.daily_revenue.country"
+    ],
+    [
+      "trino_federation.iceberg.gold.orders_enriched.order_id",
+      "trino_federation.iceberg.gold.daily_revenue.completed_orders"
+    ],
+    [
+      "trino_federation.iceberg.gold.orders_enriched.ordered_at",
+      "trino_federation.iceberg.gold.daily_revenue.revenue_date"
+    ],
+    [
+      "trino_federation.mysql.commerce.orders.amount",
+      "trino_federation.iceberg.gold.orders_enriched.amount"
+    ],
+    [
+      "trino_federation.mysql.commerce.orders.customer_id",
+      "trino_federation.iceberg.gold.orders_enriched.customer_id"
+    ],
+    [
+      "trino_federation.mysql.commerce.orders.order_id",
+      "trino_federation.iceberg.gold.orders_enriched.order_id"
+    ],
+    [
+      "trino_federation.mysql.commerce.orders.ordered_at",
+      "trino_federation.iceberg.gold.orders_enriched.ordered_at"
+    ],
+    [
+      "trino_federation.mysql.commerce.orders.status",
+      "trino_federation.iceberg.gold.orders_enriched.status"
+    ],
+    [
+      "trino_federation.postgres.crm.customers.country",
+      "trino_federation.iceberg.gold.orders_enriched.country"
+    ],
+    [
+      "trino_federation.postgres.crm.customers.customer_name",
+      "trino_federation.iceberg.gold.orders_enriched.customer_name"
+    ]
+  ],
+  "lineageSQL": [
+    {
+      "from": "trino_federation.iceberg.gold.orders_enriched",
+      "to": "trino_federation.iceberg.gold.daily_revenue",
+      "sql": "CREATE OR REPLACE TABLE iceberg.gold.daily_revenue\nWITH (format = ?, format_version = ?) AS\nSELECT CAST(e.ordered_at AS DATE) AS revenue_date,\n       e.country,\n       SUM(e.amount) AS revenue,\n       COUNT(e.order_id) AS completed_orders\nFROM iceberg.gold.orders_enriched e\nWHERE e.status = ?\nGROUP BY 1, 2"
+    },
+    {
+      "from": "trino_federation.postgres.crm.customers",
+      "to": "trino_federation.iceberg.gold.orders_enriched",
+      "sql": "CREATE OR REPLACE TABLE iceberg.gold.orders_enriched\nWITH (format = ?, format_version = ?) AS\nSELECT o.order_id,\n       o.customer_id,\n       c.customer_name,\n       c.country,\n       o.amount,\n       o.status,\n       CAST(o.ordered_at AS TIMESTAMP(?)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id"
+    },
+    {
+      "from": "trino_federation.mysql.commerce.orders",
+      "to": "trino_federation.iceberg.gold.orders_enriched",
+      "sql": "CREATE OR REPLACE TABLE iceberg.gold.orders_enriched\nWITH (format = ?, format_version = ?) AS\nSELECT o.order_id,\n       o.customer_id,\n       c.customer_name,\n       c.country,\n       o.amount,\n       o.status,\n       CAST(o.ordered_at AS TIMESTAMP(?)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id"
+    }
+  ],
+  "finalIcebergStorage": {
+    "goldDataFiles": [
+      {
+        "file_path": "s3://warehouse/gold/orders_enriched-468d50d165cb45998371e0a40093e4b3/data/20260914_031238_00945_uynve-5cb7180f-f703-4353-8d4e-289d7c42d3e6.parquet",
+        "record_count": 6
+      }
+    ],
+    "revenueDataFiles": [
+      {
+        "file_path": "s3://warehouse/gold/daily_revenue-9bc95a0b8d3c459aa7d46bf677c9d517/data/20260914_031238_00946_uynve-7d8c1a8e-2b08-4ca6-a529-026915bf8e49.parquet",
+        "record_count": 3
+      }
+    ],
+    "goldSnapshots": [
+      {
+        "snapshot_id": 5511035359109623343,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 8569575014707502828,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 210070396629733282,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 7033394061017024751,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 2758917870335853221,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 4927280035346576478,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 8403845743099460330,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 6170493918720227494,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 1142583160883589318,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 8824286044704114170,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 6464709015779522007,
+        "operation": "append"
+      }
+    ],
+    "revenueSnapshots": [
+      {
+        "snapshot_id": 7723460095513188742,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 786155235914573096,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 8223552590587504312,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 7959186757471337150,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 920732070968752730,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 7672330890995884971,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 6154965293882214662,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 7673916678946797116,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 8434420990695824747,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 4276488191144419193,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 6183929556278975773,
+        "operation": "append"
+      },
+      {
+        "snapshot_id": 6879776644570321443,
+        "operation": "append"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "step": "baseline-verify",
+      "command": [
+        "python3",
+        "lab.py",
+        "verify",
+        "--state",
+        "baseline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "new-order",
+      "command": [
+        "python3",
+        "lab.py",
+        "new-order"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "new-order-repeat",
+      "command": [
+        "python3",
+        "lab.py",
+        "new-order"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "updated-refresh",
+      "command": [
+        "python3",
+        "lab.py",
+        "refresh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "updated-verify",
+      "command": [
+        "python3",
+        "lab.py",
+        "verify",
+        "--state",
+        "updated"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "updated-repeat-refresh",
+      "command": [
+        "python3",
+        "lab.py",
+        "refresh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "updated-repeat-verify",
+      "command": [
+        "python3",
+        "lab.py",
+        "verify",
+        "--state",
+        "updated"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "reset-before-defect",
+      "command": [
+        "python3",
+        "lab.py",
+        "demo"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "reset-before-defect-verify",
+      "command": [
+        "python3",
+        "lab.py",
+        "verify",
+        "--state",
+        "baseline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "source-defect",
+      "command": [
+        "python3",
+        "lab.py",
+        "break-quality"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "broken-refresh",
+      "command": [
+        "python3",
+        "lab.py",
+        "refresh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "broken-verify",
+      "command": [
+        "python3",
+        "lab.py",
+        "verify",
+        "--state",
+        "broken"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "recovery",
+      "command": [
+        "python3",
+        "lab.py",
+        "demo"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "recovered-verify",
+      "command": [
+        "python3",
+        "lab.py",
+        "verify",
+        "--state",
+        "baseline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "step": "after-restart-verify",
+      "command": [
+        "python3",
+        "lab.py",
+        "verify",
+        "--state",
+        "baseline"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "restartCommands": [
+    [
+      "docker",
+      "compose",
+      "restart",
+      "--no-deps",
+      "trino"
+    ],
+    [
+      "docker",
+      "compose",
+      "up",
+      "-d",
+      "--no-deps",
+      "--wait",
+      "--wait-timeout",
+      "120",
+      "trino"
+    ]
+  ],
+  "notEvaluated": [
+    "Fresh empty-volume installation in this continuation",
+    "Contract schema drift or a publication gate",
+    "Collaboration tasks and role-specific UI behavior",
+    "Context Center extraction and MCP retrieval",
+    "Data Insights application reports",
+    "Durable query history and native cross-service lineage",
+    "Production scale, CDC/incremental refresh, row filters, and column masking"
+  ]
+}

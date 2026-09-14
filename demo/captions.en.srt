@@ -1,0 +1,147 @@
+1
+00:00:00,000 --> 00:00:05,000
+Build persistent Iceberg tables from two operational databases, using Trino.
+
+2
+00:00:05,000 --> 00:00:10,000
+Then use OpenMetadata to explore lineage, data quality, and contracts.
+
+3
+00:00:10,000 --> 00:00:16,000
+MySQL stores orders. PostgreSQL stores customer records.
+
+4
+00:00:16,000 --> 00:00:22,000
+Trino joins both sources and writes two Iceberg gold tables to MinIO.
+
+5
+00:00:22,000 --> 00:00:28,000
+OpenMetadata discovers these assets through a single Trino service.
+
+6
+00:00:28,000 --> 00:00:35,500
+The baseline has six orders. Four completed orders contribute SGD 430.
+
+7
+00:00:35,500 --> 00:00:43,000
+Pending and cancelled orders do not contribute to recognized revenue.
+
+8
+00:00:43,000 --> 00:00:51,000
+The enriched orders table is an Iceberg asset, owned by Analytics Producers.
+
+9
+00:00:51,000 --> 00:00:59,000
+Its customer name and country come from PostgreSQL. Email stays out of gold.
+
+10
+00:00:59,000 --> 00:01:06,000
+Retail Gold Revenue groups the two consumption tables for discovery.
+
+11
+00:01:06,000 --> 00:01:13,000
+Its asset list also includes the four quality tests associated with enriched orders.
+
+12
+00:01:13,000 --> 00:01:22,000
+Revenue comes from enriched orders, which joins MySQL orders to PostgreSQL customers.
+
+13
+00:01:22,000 --> 00:01:31,000
+These three dependency edges come from transformation SQL actually executed by Trino.
+
+14
+00:01:31,000 --> 00:01:41,000
+Turn on the column layer to inspect how source fields feed the gold outputs.
+
+15
+00:01:41,000 --> 00:01:51,000
+The amount column feeds SUM(amount) → revenue. The order ID feeds the completed count.
+
+16
+00:01:51,000 --> 00:01:57,000
+The profiler reads the Iceberg table through Trino: six rows and seven columns.
+
+17
+00:01:57,000 --> 00:02:03,000
+This is table profiling; infrastructure monitoring is a separate concern.
+
+18
+00:02:03,000 --> 00:02:10,000
+Order IDs must be unique, customer IDs and countries present, and amounts within range.
+
+19
+00:02:10,000 --> 00:02:17,000
+All four checks pass against the baseline gold snapshot.
+
+20
+00:02:17,000 --> 00:02:25,000
+The contract combines seven schema fields, an ownership rule, and four quality tests.
+
+21
+00:02:25,000 --> 00:02:33,000
+Its schema, semantics, and quality components all pass.
+
+22
+00:02:33,000 --> 00:02:40,000
+A native MySQL application write adds order 108 for SGD 25.
+
+23
+00:02:40,000 --> 00:02:47,000
+MySQL now has seven orders. Gold still has six and still totals SGD 430.
+
+24
+00:02:47,000 --> 00:02:55,000
+Refresh reruns the transformations and OpenMetadata workflows. Waiting time is edited out.
+
+25
+00:02:55,000 --> 00:03:03,000
+Gold now has seven orders and SGD 455 revenue. All four tests and the contract pass.
+
+26
+00:03:03,000 --> 00:03:10,000
+After resetting the baseline, add order 107: customer 999 and amount minus SGD 10.
+
+27
+00:03:10,000 --> 00:03:17,000
+The customer does not exist in PostgreSQL. The left join will preserve the defective order.
+
+28
+00:03:17,000 --> 00:03:26,000
+After refresh, country-required and amount-range tests fail. Two other tests still pass.
+
+29
+00:03:26,000 --> 00:03:35,000
+The defect has been published: gold revenue is now SGD 420.
+
+30
+00:03:35,000 --> 00:03:43,000
+Schema and ownership still pass, but the quality expectations fail: two of four tests.
+
+31
+00:03:43,000 --> 00:03:51,000
+This lab detects published bad data. A publication gate is not implemented.
+
+32
+00:03:51,000 --> 00:03:58,000
+Demo resets the synthetic source data and runs the complete pipeline again.
+
+33
+00:03:58,000 --> 00:04:05,000
+The baseline is restored: six orders, SGD 430 revenue, and all checks passing.
+
+34
+00:04:05,000 --> 00:04:11,000
+OpenMetadata now shows four successful checks on the recovered gold table.
+
+35
+00:04:11,000 --> 00:04:17,000
+The existing contract also records a new successful validation.
+
+36
+00:04:17,000 --> 00:04:23,000
+Start with lab.py up, run lab.py demo, then verify the baseline.
+
+37
+00:04:23,000 --> 00:04:29,000
+Explore the data product, follow its lineage, and repeat the source-change scenarios.

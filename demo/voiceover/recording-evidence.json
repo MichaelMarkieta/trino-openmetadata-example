@@ -1,0 +1,253 @@
+{
+  "recordedAt": "2026-09-14T03:36:07.465Z",
+  "commands": [
+    {
+      "label": "baseline",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "verify",
+        "--state",
+        "baseline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "baseline-totals",
+      "executable": "docker",
+      "args": [
+        "compose",
+        "exec",
+        "-T",
+        "trino",
+        "trino",
+        "--user",
+        "demo",
+        "--output-format",
+        "ALIGNED",
+        "--execute",
+        "SELECT\n    (SELECT count(*) FROM mysql.commerce.orders) AS mysql_orders,\n    (SELECT count(*) FROM iceberg.gold.orders_enriched) AS gold_orders,\n    (SELECT sum(revenue) FROM iceberg.gold.daily_revenue) AS revenue_sgd;\n"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "add-new-order",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "new-order"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "new-order-before-refresh",
+      "executable": "docker",
+      "args": [
+        "compose",
+        "exec",
+        "-T",
+        "trino",
+        "trino",
+        "--user",
+        "demo",
+        "--output-format",
+        "ALIGNED",
+        "--execute",
+        "SELECT\n    (SELECT count(*) FROM mysql.commerce.orders) AS mysql_orders,\n    (SELECT count(*) FROM iceberg.gold.orders_enriched) AS gold_orders,\n    (SELECT sum(revenue) FROM iceberg.gold.daily_revenue) AS revenue_sgd;\n"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "refresh-new-order",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "refresh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "updated",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "verify",
+        "--state",
+        "updated"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "new-order-after-refresh",
+      "executable": "docker",
+      "args": [
+        "compose",
+        "exec",
+        "-T",
+        "trino",
+        "trino",
+        "--user",
+        "demo",
+        "--output-format",
+        "ALIGNED",
+        "--execute",
+        "SELECT\n    (SELECT count(*) FROM mysql.commerce.orders) AS mysql_orders,\n    (SELECT count(*) FROM iceberg.gold.orders_enriched) AS gold_orders,\n    (SELECT sum(revenue) FROM iceberg.gold.daily_revenue) AS revenue_sgd;\n"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "reset-before-defect",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "demo"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "reset-baseline",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "verify",
+        "--state",
+        "baseline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "add-source-defect",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "break-quality"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "defect-source-row",
+      "executable": "docker",
+      "args": [
+        "compose",
+        "exec",
+        "-T",
+        "trino",
+        "trino",
+        "--user",
+        "demo",
+        "--output-format",
+        "ALIGNED",
+        "--execute",
+        "SELECT order_id, customer_id, amount, status FROM mysql.commerce.orders WHERE order_id = 107"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "refresh-source-defect",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "refresh"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "broken",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "verify",
+        "--state",
+        "broken"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "restore-baseline",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "demo"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "recovered",
+      "executable": "python3",
+      "args": [
+        "lab.py",
+        "verify",
+        "--state",
+        "baseline"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "states": {
+    "baseline": {
+      "state": "baseline",
+      "checkedAtEpochSeconds": 1789356976.7093854,
+      "goldOrderCount": 6,
+      "revenueSGD": "430.00",
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "contract": "Success"
+    },
+    "updated": {
+      "state": "updated",
+      "checkedAtEpochSeconds": 1789357228.3687532,
+      "goldOrderCount": 7,
+      "revenueSGD": "455.00",
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "contract": "Success"
+    },
+    "reset-baseline": {
+      "state": "baseline",
+      "checkedAtEpochSeconds": 1789357299.1124203,
+      "goldOrderCount": 6,
+      "revenueSGD": "430.00",
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "contract": "Success"
+    },
+    "broken": {
+      "state": "broken",
+      "checkedAtEpochSeconds": 1789357363.9206033,
+      "goldOrderCount": 7,
+      "revenueSGD": "420.00",
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Failed",
+        "nonnegative_amount": "Failed"
+      },
+      "contract": "Failed"
+    },
+    "recovered": {
+      "state": "baseline",
+      "checkedAtEpochSeconds": 1789357456.722204,
+      "goldOrderCount": 6,
+      "revenueSGD": "430.00",
+      "quality": {
+        "unique_order_id": "Success",
+        "customer_required": "Success",
+        "customer_country_required": "Success",
+        "nonnegative_amount": "Success"
+      },
+      "contract": "Success"
+    }
+  }
+}

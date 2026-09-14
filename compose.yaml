@@ -1,0 +1,226 @@
+name: trino-openmetadata-example
+
+# Local evaluation only. Credentials are the OpenMetadata quickstart defaults.
+# Adapted from the upstream 2.0.1 release compose; server and ingestion match.
+x-om-environment: &om-environment
+  DB_HOST: mysql
+  DB_PORT: "3306"
+  DB_USER: openmetadata_user
+  DB_USER_PASSWORD: openmetadata_password
+  OM_DATABASE: openmetadata_db
+  ELASTICSEARCH_HOST: elasticsearch
+  ELASTICSEARCH_PORT: "9200"
+  ELASTICSEARCH_SCHEME: http
+  SEARCH_TYPE: elasticsearch
+  AUTHENTICATION_PROVIDER: basic
+  AUTHENTICATION_PUBLIC_KEYS: '[http://openmetadata:8585/api/v1/system/config/jwks]'
+  AUTHORIZER_ADMIN_PRINCIPALS: '[admin]'
+  AUTHENTICATION_ENABLE_SELF_SIGNUP: "false"
+  PIPELINE_SERVICE_CLIENT_ENABLED: "true"
+  PIPELINE_SERVICE_CLIENT_ENDPOINT: http://ingestion:8080
+  AIRFLOW_USERNAME: admin
+  AIRFLOW_PASSWORD: admin
+  SERVER_HOST_API_URL: http://openmetadata:8585/api
+  OPENMETADATA_HEAP_OPTS: -Xms512m -Xmx1G
+
+services:
+  mysql:
+    image: docker.getcollate.io/openmetadata/db:2.0.1
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+    command: --sort_buffer_size=10M
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: [CMD-SHELL, 'mysql --user=root --password=$$MYSQL_ROOT_PASSWORD --silent --execute "use openmetadata_db"']
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.3.0
+    environment:
+      discovery.type: single-node
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+      xpack.security.enabled: "false"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS http://localhost:9200/_cluster/health | grep -qE "green|yellow"']
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  migrate:
+    image: docker.getcollate.io/openmetadata/server:2.0.1
+    environment: *om-environment
+    command: ./bootstrap/openmetadata-ops.sh migrate
+    depends_on:
+      mysql:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+
+  openmetadata:
+    image: docker.getcollate.io/openmetadata/server:2.0.1
+    environment: *om-environment
+    ports:
+      - 127.0.0.1:8585:8585
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://localhost:8586/healthcheck]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+
+  trino:
+    image: trinodb/trino:483
+    ports:
+      - 127.0.0.1:8080:8080
+    volumes:
+      - ./trino/catalog:/etc/trino/catalog:ro
+      - ./trino/jvm.config:/etc/trino/jvm.config:ro
+      - ./sql:/lab/sql:ro
+    depends_on:
+      mysql-source:
+        condition: service_healthy
+      postgres-source:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, trino, --execute, SELECT 1]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  mysql-source:
+    image: mysql:8.4.6
+    environment:
+      MYSQL_ROOT_PASSWORD: labroot
+      MYSQL_DATABASE: commerce
+    command: --innodb-buffer-pool-size=128M
+    volumes:
+      - mysql-source-data:/var/lib/mysql
+      - ./bootstrap/mysql.sql:/docker-entrypoint-initdb.d/01-commerce.sql:ro
+      - ./sql/mysql:/lab/sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql -h 127.0.0.1 -u root --silent --execute "SELECT 1 FROM commerce.orders LIMIT 1"']
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  postgres-source:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_PASSWORD: labpostgres
+    volumes:
+      - postgres-source-data:/var/lib/postgresql/data
+      - ./bootstrap/postgres.sql:/docker-entrypoint-initdb.d/01-databases.sql:ro
+      - ./sql/postgres:/lab/sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'PGPASSWORD=$$POSTGRES_PASSWORD psql -h 127.0.0.1 -U postgres -d operations -tAc "SELECT 1 FROM crm.customers LIMIT 1"']
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: labminio
+      MINIO_ROOT_PASSWORD: labminiosecret
+    volumes:
+      - iceberg-data:/data
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:9000/minio/health/live]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  minio-init:
+    image: docker.getcollate.io/openmetadata/ingestion:2.0.1
+    entrypoint: python
+    command: /lab/bootstrap/minio.py
+    environment:
+      AWS_ACCESS_KEY_ID: labminio
+      AWS_SECRET_ACCESS_KEY: labminiosecret
+      AWS_DEFAULT_REGION: us-east-1
+    volumes:
+      - ./bootstrap/minio.py:/lab/bootstrap/minio.py:ro
+    depends_on:
+      minio:
+        condition: service_healthy
+
+  runner:
+    image: docker.getcollate.io/openmetadata/ingestion:2.0.1
+    profiles: [tools]
+    entrypoint: metadata
+    environment:
+      OM_JWT: ${OM_JWT:-}
+    volumes:
+      - ./ingestion:/lab/ingestion:ro
+
+  hop:
+    build: ./batch
+    profiles: [tools]
+    environment:
+      HOP_PROJECT_NAME: csv-batch
+      HOP_PROJECT_FOLDER: /project
+      HOP_FILE_PATH: /project/order-adjustments.hpl
+      HOP_RUN_CONFIG: local
+      HOP_LOG_LEVEL: Detailed
+      HOP_OPTIONS: -Xms128m -Xmx512m
+    volumes:
+      - ./batch/hop:/project:ro
+      - ./data:/data:ro
+    depends_on:
+      trino:
+        condition: service_healthy
+
+  ingestion:
+    image: docker.getcollate.io/openmetadata/ingestion:2.0.1
+    entrypoint: /bin/bash
+    command: /opt/airflow/ingestion_dependency.sh
+    environment:
+      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__API__WORKERS: "1"
+      AIRFLOW__OPENMETADATA_AIRFLOW_APIS__DAG_GENERATED_CONFIGS: /opt/airflow/dag_generated_configs
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      AIRFLOW_DB: airflow_db
+      DB_SCHEME: mysql+mysqldb
+      DB_USER: airflow_user
+      DB_PASSWORD: airflow_pass
+    depends_on:
+      mysql:
+        condition: service_healthy
+      openmetadata:
+        condition: service_healthy
+    volumes:
+      - airflow-configs:/opt/airflow/dag_generated_configs
+      - airflow-dags:/opt/airflow/dags
+      - airflow-tmp:/tmp
+    healthcheck:
+      test: [CMD, python, -c, "import json,urllib.request; d=json.load(urllib.request.urlopen('http://localhost:8080/api/v2/monitor/health')); assert all(d[k]['status']=='healthy' for k in ('metadatabase','scheduler','dag_processor'))"]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  mysql-data:
+  es-data:
+  airflow-configs:
+  airflow-dags:
+  airflow-tmp:
+  mysql-source-data:
+  postgres-source-data:
+  iceberg-data:

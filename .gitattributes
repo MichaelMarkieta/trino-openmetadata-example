@@ -1,0 +1,3 @@
+# Preserve deliberate whitespace in the CSV fixture and verbatim audit excerpts.
+data/order_adjustments.csv -whitespace
+docs/lineage-evidence/*.log -whitespace

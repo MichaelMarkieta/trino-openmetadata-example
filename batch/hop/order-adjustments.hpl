@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='utf-8'?>
+<pipeline>
+  <info>
+    <name>csv_order_adjustments</name>
+    <description>Read CSV, normalize text, convert cents to SGD, and write Iceberg using Trino JDBC.</description>
+    <pipeline_type>Normal</pipeline_type>
+    <size_rowset>1000</size_rowset>
+  </info>
+  <order>
+    <hop>
+      <from>Read CSV</from>
+      <to>Clean text</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Clean text</from>
+      <to>Cents divisor</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Cents divisor</from>
+      <to>Convert cents to SGD</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Convert cents to SGD</from>
+      <to>Write Iceberg via JDBC</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Read CSV</name>
+    <type>CSVInput</type>
+    <copies>1</copies>
+    <distribute>Y</distribute>
+    <GUI>
+      <xloc>120</xloc>
+      <yloc>160</yloc>
+    </GUI>
+    <filename>/data/order_adjustments.csv</filename>
+    <separator>,</separator>
+    <enclosure>"</enclosure>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <include_filename>N</include_filename>
+    <parallel>N</parallel>
+    <newline_possible>N</newline_possible>
+    <encoding>UTF-8</encoding>
+    <fields>
+      <field>
+        <name>adjustment_id</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <decimal>.</decimal>
+        <group />
+      </field>
+      <field>
+        <name>order_id</name>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <decimal>.</decimal>
+        <group />
+      </field>
+      <field>
+        <name>adjustment_cents</name>
+        <type>BigNumber</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <decimal>.</decimal>
+        <group />
+      </field>
+      <field>
+        <name>reason</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <decimal>.</decimal>
+        <group />
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Clean text</name>
+    <type>StringOperations</type>
+    <copies>1</copies>
+    <distribute>Y</distribute>
+    <GUI>
+      <xloc>340</xloc>
+      <yloc>160</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <in_stream_name>adjustment_id</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>upper</lower_upper>
+        <padding_type>none</padding_type>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+      </field>
+      <field>
+        <in_stream_name>reason</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>upper</lower_upper>
+        <padding_type>none</padding_type>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Cents divisor</name>
+    <type>Constant</type>
+    <copies>1</copies>
+    <distribute>Y</distribute>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>160</yloc>
+    </GUI>
+    <fields>
+      <field>
+        <name>cents_per_dollar</name>
+        <type>BigNumber</type>
+        <nullif>100</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+  </transform>
+  <transform>
+    <name>Convert cents to SGD</name>
+    <type>Calculator</type>
+    <copies>1</copies>
+    <distribute>Y</distribute>
+    <GUI>
+      <xloc>780</xloc>
+      <yloc>160</yloc>
+    </GUI>
+    <calculation>
+      <calc_type>DIVIDE</calc_type>
+      <field_a>adjustment_cents</field_a>
+      <field_b>cents_per_dollar</field_b>
+      <field_name>adjustment_sgd</field_name>
+      <remove>N</remove>
+      <value_length>18</value_length>
+      <value_precision>2</value_precision>
+      <value_type>BigNumber</value_type>
+    </calculation>
+  </transform>
+  <transform>
+    <name>Write Iceberg via JDBC</name>
+    <type>TableOutput</type>
+    <copies>1</copies>
+    <distribute>Y</distribute>
+    <GUI>
+      <xloc>1000</xloc>
+      <yloc>160</yloc>
+    </GUI>
+    <connection>trino-jdbc</connection>
+    <schema>batch</schema>
+    <table>order_adjustments_load</table>
+    <commit>-1</commit>
+    <truncate>N</truncate>
+    <use_batch>N</use_batch>
+    <ignore_errors>N</ignore_errors>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <tablename_in_field>N</tablename_in_field>
+    <return_keys>N</return_keys>
+    <fields>
+      <field>
+        <column_name>adjustment_id</column_name>
+        <stream_name>adjustment_id</stream_name>
+      </field>
+      <field>
+        <column_name>order_id</column_name>
+        <stream_name>order_id</stream_name>
+      </field>
+      <field>
+        <column_name>adjustment_sgd</column_name>
+        <stream_name>adjustment_sgd</stream_name>
+      </field>
+      <field>
+        <column_name>reason</column_name>
+        <stream_name>reason</stream_name>
+      </field>
+    </fields>
+  </transform>
+</pipeline>

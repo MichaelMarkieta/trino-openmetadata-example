@@ -1,0 +1,23 @@
+{
+  "name": "trino-jdbc",
+  "rdbms": {
+    "GENERIC": {
+      "pluginId": "GENERIC",
+      "pluginName": "Generic database",
+      "accessType": 0,
+      "hostname": "trino",
+      "port": "8080",
+      "databaseName": "iceberg",
+      "username": "hop_batch",
+      "password": "",
+      "manualUrl": "jdbc:trino://trino:8080/iceberg/batch?explicitPrepare=false&source=apache-hop-csv",
+      "attributes": {
+        "CUSTOM_DRIVER_CLASS": "io.trino.jdbc.TrinoDriver",
+        "QUOTE_ALL_FIELDS": "Y",
+        "FORCE_IDENTIFIERS_TO_LOWERCASE": "N",
+        "FORCE_IDENTIFIERS_TO_UPPERCASE": "N",
+        "SUPPORTS_TIMESTAMP_DATA_TYPE": "Y"
+      }
+    }
+  }
+}

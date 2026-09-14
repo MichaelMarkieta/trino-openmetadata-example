@@ -1,0 +1,18 @@
+# Runtime evidence, browser sessions, downloaded tools, and local credentials.
+.runtime/
+.env
+.env.*
+!.env.example
+
+# Dependencies and interpreter/editor caches.
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+
+# Finished media is distributed through GitHub Releases.
+demo/*.mp4
+demo/*.zip
+demo/voiceover/*.mp4
+demo/voiceover/*.wav

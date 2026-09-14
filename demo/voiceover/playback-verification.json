@@ -1,0 +1,49 @@
+{
+  "browser": "Chromium",
+  "checks": [
+    {
+      "target": 1,
+      "currentTime": 2.510844,
+      "duration": 269,
+      "muted": false,
+      "paused": false,
+      "error": null,
+      "decodedFrames": 81,
+      "audioContext": "running",
+      "maxRms": 0.1547916072623925
+    },
+    {
+      "target": 102,
+      "currentTime": 103.501333,
+      "duration": 269,
+      "muted": false,
+      "paused": false,
+      "error": null,
+      "decodedFrames": 161,
+      "audioContext": "running",
+      "maxRms": 0.1775123162869095
+    },
+    {
+      "target": 185,
+      "currentTime": 186.498667,
+      "duration": 269,
+      "muted": false,
+      "paused": false,
+      "error": null,
+      "decodedFrames": 212,
+      "audioContext": "running",
+      "maxRms": 0.1951258351357373
+    },
+    {
+      "target": 259,
+      "currentTime": 260.498667,
+      "duration": 269,
+      "muted": false,
+      "paused": false,
+      "error": null,
+      "decodedFrames": 262,
+      "audioContext": "running",
+      "maxRms": 0.2102411871735808
+    }
+  ]
+}

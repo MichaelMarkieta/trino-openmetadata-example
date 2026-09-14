@@ -1,0 +1,42 @@
+TITLE
+MySQL + PostgreSQL to Iceberg with Trino | OpenMetadata Lineage & Quality Demo
+
+DESCRIPTION
+A working local lab: operational MySQL orders and PostgreSQL customers are joined by Trino, persisted as Apache Iceberg gold tables in MinIO, and cataloged by OpenMetadata.
+
+Watch a new source order reach gold after a batch refresh. Then follow a deliberate source defect through the pipeline, see two quality tests and the data contract fail, and restore a passing baseline.
+
+This demonstration has English AI-generated narration and visible English captions. No background music. Browser footage shows the running OpenMetadata instance. Terminal segments present fresh command output. Long transformation and ingestion waits are edited out. All data is synthetic; all amounts are SGD.
+
+CHAPTERS
+00:00 MySQL + PostgreSQL → Iceberg
+00:10 Architecture
+00:28 Baseline data
+00:43 Explore the gold table
+00:59 The revenue data product
+01:13 Trace revenue back to its sources
+01:31 Follow the columns
+01:51 Profile the materialized data
+02:03 Four quality checks pass
+02:17 A contract on enriched orders
+02:33 A source write is not a gold refresh
+02:47 Refresh publishes the new order
+03:03 Introduce a source defect
+03:17 The defect reaches gold
+03:35 The contract detects the failure
+03:51 Restore a passing baseline
+04:05 Passing checks are recorded again
+04:17 Run the lab yourself
+
+STACK
+Trino 483 · OpenMetadata 2.0.1 · MySQL 8.4 · PostgreSQL 17 · Apache Iceberg · MinIO
+
+TRY IT
+python3 lab.py up
+python3 lab.py demo
+python3 lab.py verify --state baseline
+
+NOTES
+This is a full batch refresh. Tests detect already-published bad data; no publication gate is implemented. The two gold tables commit separately. Trino query history is transient.
+
+#Trino #ApacheIceberg #OpenMetadata #DataEngineering #DataQuality

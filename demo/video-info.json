@@ -1,0 +1,105 @@
+{
+  "durationSeconds": 269,
+  "width": 1920,
+  "height": 1080,
+  "frameRate": "30/1",
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "audioContent": "silence; no voiceover or music",
+  "fileBytes": 30889602,
+  "captions": 37,
+  "chapters": [
+    {
+      "start": 0,
+      "title": "MySQL + PostgreSQL → Iceberg",
+      "id": "01-title"
+    },
+    {
+      "start": 10,
+      "title": "Architecture",
+      "id": "02-architecture"
+    },
+    {
+      "start": 28,
+      "title": "Baseline data",
+      "id": "03-baseline"
+    },
+    {
+      "start": 43,
+      "title": "Explore the gold table",
+      "id": "04-discovery"
+    },
+    {
+      "start": 59,
+      "title": "The revenue data product",
+      "id": "05-product"
+    },
+    {
+      "start": 73,
+      "title": "Trace revenue back to its sources",
+      "id": "06-table-lineage"
+    },
+    {
+      "start": 91,
+      "title": "Follow the columns",
+      "id": "07-column-lineage"
+    },
+    {
+      "start": 111,
+      "title": "Profile the materialized data",
+      "id": "08-profile"
+    },
+    {
+      "start": 123,
+      "title": "Four quality checks pass",
+      "id": "09-quality-baseline"
+    },
+    {
+      "start": 137,
+      "title": "A contract on enriched orders",
+      "id": "10-contract-baseline"
+    },
+    {
+      "start": 153,
+      "title": "A source write is not a gold refresh",
+      "id": "11-new-before"
+    },
+    {
+      "start": 167,
+      "title": "Refresh publishes the new order",
+      "id": "12-new-after"
+    },
+    {
+      "start": 183,
+      "title": "Introduce a source defect",
+      "id": "13-defect-before"
+    },
+    {
+      "start": 197,
+      "title": "The defect reaches gold",
+      "id": "14-quality-failed"
+    },
+    {
+      "start": 215,
+      "title": "The contract detects the failure",
+      "id": "15-contract-failed"
+    },
+    {
+      "start": 231,
+      "title": "Restore a passing baseline",
+      "id": "16-recovery"
+    },
+    {
+      "start": 245,
+      "title": "Passing checks are recorded again",
+      "id": "17-quality-recovered"
+    },
+    {
+      "start": 257,
+      "title": "Run the lab yourself",
+      "id": "18-outro"
+    }
+  ],
+  "decodeVerified": true,
+  "rawClockOffsetSeconds": 0.2319999999999709
+}

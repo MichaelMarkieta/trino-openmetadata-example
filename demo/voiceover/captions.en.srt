@@ -1,0 +1,147 @@
+1
+00:00:00,140 --> 00:00:04,784
+Build persistent Iceberg tables from two operational databases, using Trino.
+
+2
+00:00:05,140 --> 00:00:09,711
+Then use OpenMetadata to explore lineage, data quality, and contracts.
+
+3
+00:00:10,140 --> 00:00:14,633
+MySQL stores orders. PostgreSQL stores customer records.
+
+4
+00:00:16,140 --> 00:00:20,952
+Trino joins both sources and writes two Iceberg gold tables to MinIO.
+
+5
+00:00:22,140 --> 00:00:26,325
+OpenMetadata discovers these assets through a single Trino service.
+
+6
+00:00:28,140 --> 00:00:34,144
+The baseline has six orders. Four completed orders contribute four hundred thirty Singapore dollars.
+
+7
+00:00:35,640 --> 00:00:39,803
+Pending and cancelled orders do not contribute to recognized revenue.
+
+8
+00:00:43,140 --> 00:00:47,744
+The enriched orders table is an Iceberg asset, owned by Analytics Producers.
+
+9
+00:00:51,140 --> 00:00:55,992
+Its customer name and country come from PostgreSQL. Email stays out of gold.
+
+10
+00:00:59,140 --> 00:01:03,357
+Retail Gold Revenue groups the two consumption tables for discovery.
+
+11
+00:01:06,140 --> 00:01:11,574
+Its asset list also includes the four quality tests associated with enriched orders.
+
+12
+00:01:13,140 --> 00:01:19,404
+Revenue comes from enriched orders, which joins MySQL orders to PostgreSQL customers.
+
+13
+00:01:22,140 --> 00:01:28,351
+These three dependency edges come from transformation SQL actually executed by Trino.
+
+14
+00:01:31,140 --> 00:01:35,390
+Turn on the column layer to inspect how source fields feed the gold outputs.
+
+15
+00:01:41,140 --> 00:01:46,757
+The amount column is summed to calculate revenue. The order ID feeds the completed count.
+
+16
+00:01:51,140 --> 00:01:56,267
+The profiler reads the Iceberg table through Trino: six rows and seven columns.
+
+17
+00:01:57,140 --> 00:02:01,668
+This is table profiling; infrastructure monitoring is a separate concern.
+
+18
+00:02:03,140 --> 00:02:08,914
+Order IDs must be unique, customer IDs and countries present, and amounts within range.
+
+19
+00:02:10,140 --> 00:02:13,359
+All four checks pass against the baseline gold snapshot.
+
+20
+00:02:17,140 --> 00:02:22,227
+The contract combines seven schema fields, an ownership rule, and four quality tests.
+
+21
+00:02:25,140 --> 00:02:28,258
+Its schema, semantics, and quality components all pass.
+
+22
+00:02:33,140 --> 00:02:39,473
+A native MySQL application write adds order one oh eight for twenty-five Singapore dollars.
+
+23
+00:02:40,140 --> 00:02:46,560
+MySQL now has seven orders. Gold still has six, totaling four hundred thirty Singapore dollars.
+
+24
+00:02:47,140 --> 00:02:53,287
+Refresh reruns the transformations and OpenMetadata workflows. Waiting time is edited out.
+
+25
+00:02:55,140 --> 00:03:01,560
+Gold now has seven orders and four hundred fifty-five dollars in revenue. All tests and the contract pass.
+
+26
+00:03:03,140 --> 00:03:09,291
+Reset, then add order one oh seven: customer nine nine nine, amount minus ten Singapore dollars.
+
+27
+00:03:10,140 --> 00:03:15,998
+The customer does not exist in PostgreSQL. The left join will preserve the defective order.
+
+28
+00:03:17,140 --> 00:03:22,306
+After refresh, country-required and amount-range tests fail. Two other tests still pass.
+
+29
+00:03:26,140 --> 00:03:31,274
+The defect has been published: gold revenue is now four hundred twenty Singapore dollars.
+
+30
+00:03:35,140 --> 00:03:40,433
+Schema and ownership still pass, but the quality expectations fail: two of four tests.
+
+31
+00:03:43,140 --> 00:03:47,897
+This lab detects published bad data. A publication gate is not implemented.
+
+32
+00:03:51,140 --> 00:03:55,635
+Demo resets the synthetic source data and runs the complete pipeline again.
+
+33
+00:03:58,140 --> 00:04:04,179
+The baseline is restored: six orders, four hundred thirty dollars in revenue, and all checks passing.
+
+34
+00:04:05,140 --> 00:04:10,132
+OpenMetadata now shows four successful checks on the recovered gold table.
+
+35
+00:04:11,140 --> 00:04:15,294
+The existing contract also records a new successful validation.
+
+36
+00:04:17,140 --> 00:04:22,479
+Start with lab.py up. Run lab.py demo, then verify the baseline.
+
+37
+00:04:23,140 --> 00:04:28,135
+Explore the data product, follow its lineage, and repeat the source-change scenarios.

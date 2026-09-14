@@ -1,0 +1,29 @@
+source:
+  type: trino
+  serviceName: trino_federation
+  serviceConnection:
+    config:
+      type: Trino
+      hostPort: trino:8080
+      username: openmetadata
+  sourceConfig:
+    config:
+      type: DatabaseMetadata
+      databaseFilterPattern:
+        includes: ['^(mysql|postgres|iceberg)$']
+      schemaFilterPattern:
+        includes: ['^(commerce|crm|gold|batch)$']
+      includeTables: true
+      includeViews: true
+      markDeletedTables: true
+      overrideMetadata: false
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  loggerLevel: INFO
+  openMetadataServerConfig:
+    hostPort: http://openmetadata:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: ${OM_JWT}

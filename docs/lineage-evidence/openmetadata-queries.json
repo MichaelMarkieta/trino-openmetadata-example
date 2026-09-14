@@ -1,0 +1,46 @@
+[
+  {
+    "id": "893d8b79-f5a8-43be-b842-0c032783dc1d",
+    "name": "3e8b78cbc0af8826d7df7c6ed579fe4e",
+    "fullyQualifiedName": "trino_federation.3e8b78cbc0af8826d7df7c6ed579fe4e",
+    "version": 0.1,
+    "updatedAt": 1789353816199,
+    "updatedBy": "admin",
+    "href": "http://localhost:8585/api/v1/queries/893d8b79-f5a8-43be-b842-0c032783dc1d",
+    "query": "-- Trino federates the sources and writes real Iceberg/Parquet files.\n-- Replacement commits a new snapshot and keeps the table's catalog identity.\nCREATE OR REPLACE TABLE iceberg.gold.orders_enriched\nWITH (format = 'PARQUET', format_version = 2) AS\nSELECT o.order_id,\n       o.customer_id,\n       c.customer_name,\n       c.country,\n       o.amount,\n       o.status,\n       CAST(o.ordered_at AS TIMESTAMP(6)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id",
+    "checksum": "3e8b78cbc0af8826d7df7c6ed579fe4e",
+    "usedBy": [],
+    "processedLineage": true,
+    "service": {
+      "id": "e93c9e17-cd7f-4a70-b9e5-d8d17bc73043",
+      "type": "databaseService",
+      "name": "trino_federation",
+      "fullyQualifiedName": "trino_federation",
+      "displayName": "trino_federation",
+      "deleted": false
+    },
+    "entityStatus": "Unprocessed"
+  },
+  {
+    "id": "d94436c4-ff7a-4d33-8018-2239424227e8",
+    "name": "51cdeb79b15a3d44b89d3037f58caaf4",
+    "fullyQualifiedName": "trino_federation.51cdeb79b15a3d44b89d3037f58caaf4",
+    "version": 0.1,
+    "updatedAt": 1789355218235,
+    "updatedBy": "admin",
+    "href": "http://localhost:8585/api/v1/queries/d94436c4-ff7a-4d33-8018-2239424227e8",
+    "query": "-- Count the non-null source primary key. OpenMetadata 2.0.1 treats COUNT(*)\n-- as a wildcard projection and loses the other renamed column mappings.\nCREATE OR REPLACE TABLE iceberg.gold.daily_revenue\nWITH (format = 'PARQUET', format_version = 2) AS\nSELECT CAST(e.ordered_at AS DATE) AS revenue_date,\n       e.country,\n       SUM(e.amount) AS revenue,\n       COUNT(e.order_id) AS completed_orders\nFROM iceberg.gold.orders_enriched e\nWHERE e.status = 'completed'\nGROUP BY 1, 2",
+    "checksum": "51cdeb79b15a3d44b89d3037f58caaf4",
+    "usedBy": [],
+    "processedLineage": true,
+    "service": {
+      "id": "e93c9e17-cd7f-4a70-b9e5-d8d17bc73043",
+      "type": "databaseService",
+      "name": "trino_federation",
+      "fullyQualifiedName": "trino_federation",
+      "displayName": "trino_federation",
+      "deleted": false
+    },
+    "entityStatus": "Unprocessed"
+  }
+]

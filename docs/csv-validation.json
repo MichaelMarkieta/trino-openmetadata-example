@@ -1,0 +1,848 @@
+{
+  "recordedAtUtc": "2026-09-14T07:34:51.804835+00:00",
+  "baseline": {
+    "state": "baseline",
+    "run": {
+      "runId": "cbb08c5f-ae7c-4f9a-a9e8-f95c28b2c34b",
+      "startedAt": 1789371107503,
+      "inputSha256": "0d6849a4ad329a222a6d03a6ebd7574f08642f91642194a2b8ee9e15a17384cc",
+      "hplSha256": "12a1a64f4437128d5227eaad21cd369e824ced548cc4cb010789c5847864c899",
+      "fileBytes": 145,
+      "engine": "Apache Hop 2.19.0",
+      "jdbcDriver": "io.trino.jdbc.TrinoDriver 483",
+      "status": "Successful",
+      "goldPublished": true,
+      "taskMetrics": [
+        {
+          "name": "Read CSV",
+          "I": 4,
+          "O": 0,
+          "R": 0,
+          "W": 3,
+          "U": 0,
+          "E": 0
+        },
+        {
+          "name": "Clean text",
+          "I": 0,
+          "O": 0,
+          "R": 3,
+          "W": 3,
+          "U": 0,
+          "E": 0
+        },
+        {
+          "name": "Cents divisor",
+          "I": 0,
+          "O": 0,
+          "R": 3,
+          "W": 3,
+          "U": 0,
+          "E": 0
+        },
+        {
+          "name": "Convert cents to SGD",
+          "I": 0,
+          "O": 0,
+          "R": 3,
+          "W": 3,
+          "U": 0,
+          "E": 0
+        },
+        {
+          "name": "Write Iceberg via JDBC",
+          "I": 0,
+          "O": 3,
+          "R": 3,
+          "W": 3,
+          "U": 0,
+          "E": 0
+        }
+      ],
+      "hopExitCode": 0,
+      "loadedRows": 3,
+      "loadedValues": [
+        {
+          "adjustment_id": "ADJ-001",
+          "order_id": 101,
+          "adjustment_sgd": "-15.00",
+          "reason": "GOODWILL REFUND"
+        },
+        {
+          "adjustment_id": "ADJ-002",
+          "order_id": 102,
+          "adjustment_sgd": "-5.00",
+          "reason": "PROMOTION"
+        },
+        {
+          "adjustment_id": "ADJ-003",
+          "order_id": 104,
+          "adjustment_sgd": "2.50",
+          "reason": "DELIVERY FEE"
+        }
+      ],
+      "jdbcQueryIds": [
+        "20260914_073158_02365_vn9d2",
+        "20260914_073158_02366_vn9d2",
+        "20260914_073159_02367_vn9d2"
+      ],
+      "fileEntity": "csv_files.\"order_adjustments.csv\"",
+      "pipelineEntity": "apache_hop.csv_order_adjustments",
+      "fileColumnLineage": [
+        {
+          "fromColumns": [
+            "csv_files.\"order_adjustments.csv\".adjustment_id"
+          ],
+          "toColumn": "trino_federation.iceberg.batch.order_adjustments_load.adjustment_id",
+          "function": "UPPER(TRIM(adjustment_id))"
+        },
+        {
+          "fromColumns": [
+            "csv_files.\"order_adjustments.csv\".order_id"
+          ],
+          "toColumn": "trino_federation.iceberg.batch.order_adjustments_load.order_id",
+          "function": "order_id"
+        },
+        {
+          "fromColumns": [
+            "csv_files.\"order_adjustments.csv\".adjustment_cents"
+          ],
+          "toColumn": "trino_federation.iceberg.batch.order_adjustments_load.adjustment_sgd",
+          "function": "(adjustment_cents / 100)"
+        },
+        {
+          "fromColumns": [
+            "csv_files.\"order_adjustments.csv\".reason"
+          ],
+          "toColumn": "trino_federation.iceberg.batch.order_adjustments_load.reason",
+          "function": "UPPER(TRIM(reason))"
+        }
+      ],
+      "lineageVerified": true,
+      "endedAt": 1789371137655
+    },
+    "totals": {
+      "gross_revenue": "430.00",
+      "adjustments": "-17.50",
+      "net_revenue": "412.50"
+    },
+    "goldRows": [
+      {
+        "order_id": 101,
+        "customer_id": 1,
+        "customer_name": "Alice",
+        "country": "SG",
+        "gross_amount": "120.00",
+        "adjustment_sgd": "-15.00",
+        "net_amount": "105.00",
+        "status": "completed",
+        "ordered_at": "2026-09-01 09:00:00.000000"
+      },
+      {
+        "order_id": 102,
+        "customer_id": 2,
+        "customer_name": "Bob",
+        "country": "GB",
+        "gross_amount": "80.00",
+        "adjustment_sgd": "-5.00",
+        "net_amount": "75.00",
+        "status": "completed",
+        "ordered_at": "2026-09-01 10:00:00.000000"
+      },
+      {
+        "order_id": 103,
+        "customer_id": 3,
+        "customer_name": "Carol",
+        "country": "SG",
+        "gross_amount": "50.00",
+        "adjustment_sgd": "0.00",
+        "net_amount": "50.00",
+        "status": "cancelled",
+        "ordered_at": "2026-09-01 11:00:00.000000"
+      },
+      {
+        "order_id": 104,
+        "customer_id": 3,
+        "customer_name": "Carol",
+        "country": "SG",
+        "gross_amount": "200.00",
+        "adjustment_sgd": "2.50",
+        "net_amount": "202.50",
+        "status": "completed",
+        "ordered_at": "2026-09-02 09:00:00.000000"
+      },
+      {
+        "order_id": 105,
+        "customer_id": 2,
+        "customer_name": "Bob",
+        "country": "GB",
+        "gross_amount": "40.00",
+        "adjustment_sgd": "0.00",
+        "net_amount": "40.00",
+        "status": "pending",
+        "ordered_at": "2026-09-02 10:00:00.000000"
+      },
+      {
+        "order_id": 106,
+        "customer_id": 1,
+        "customer_name": "Alice",
+        "country": "SG",
+        "gross_amount": "30.00",
+        "adjustment_sgd": "0.00",
+        "net_amount": "30.00",
+        "status": "completed",
+        "ordered_at": "2026-09-02 11:00:00.000000"
+      }
+    ],
+    "revenueRows": [
+      {
+        "revenue_date": "2026-09-01",
+        "country": "GB",
+        "gross_revenue": "80.00",
+        "adjustments": "-5.00",
+        "net_revenue": "75.00",
+        "completed_orders": 1
+      },
+      {
+        "revenue_date": "2026-09-01",
+        "country": "SG",
+        "gross_revenue": "120.00",
+        "adjustments": "-15.00",
+        "net_revenue": "105.00",
+        "completed_orders": 1
+      },
+      {
+        "revenue_date": "2026-09-02",
+        "country": "SG",
+        "gross_revenue": "230.00",
+        "adjustments": "2.50",
+        "net_revenue": "232.50",
+        "completed_orders": 2
+      }
+    ],
+    "icebergDataFiles": {
+      "load": [
+        {
+          "file_path": "s3://warehouse/batch/order_adjustments_load-8c17ad384c95438e99ec2532fab8407f/data/20260914_073158_02366_vn9d2-af81a566-6686-4154-bf0b-0ea9cf10a4a0.parquet",
+          "record_count": 1
+        },
+        {
+          "file_path": "s3://warehouse/batch/order_adjustments_load-8c17ad384c95438e99ec2532fab8407f/data/20260914_073159_02367_vn9d2-18a4a2fd-c199-491b-8767-f6aef8403215.parquet",
+          "record_count": 1
+        },
+        {
+          "file_path": "s3://warehouse/batch/order_adjustments_load-8c17ad384c95438e99ec2532fab8407f/data/20260914_073158_02365_vn9d2-3ec69bdd-2078-4d80-9a8a-9a35efdf9339.parquet",
+          "record_count": 1
+        }
+      ],
+      "adjustments": [
+        {
+          "file_path": "s3://warehouse/gold/order_adjustments-867d031be3844b5084bd7e1f19a30a02/data/20260914_073202_02373_vn9d2-85b142ee-03a5-4285-8115-2c448e547103.parquet",
+          "record_count": 3
+        }
+      ],
+      "orders": [
+        {
+          "file_path": "s3://warehouse/gold/orders_net-3d70731d52354b3bb053eff0b0e8acb4/data/20260914_073202_02374_vn9d2-298bee63-2594-4f1f-83a1-27d5a8665c82.parquet",
+          "record_count": 6
+        }
+      ],
+      "revenue": [
+        {
+          "file_path": "s3://warehouse/gold/daily_net_revenue-8b1430cb079e49efb54c405c1b2b62fc/data/20260914_073203_02375_vn9d2-181030f9-fe9c-4ba2-80f6-733c08b1a088.parquet",
+          "record_count": 3
+        }
+      ]
+    },
+    "tableLineage": [
+      [
+        "csv_files.\"order_adjustments.csv\"",
+        "trino_federation.iceberg.batch.order_adjustments_load"
+      ],
+      [
+        "trino_federation.iceberg.batch.order_adjustments_load",
+        "trino_federation.iceberg.gold.order_adjustments"
+      ],
+      [
+        "trino_federation.iceberg.gold.order_adjustments",
+        "trino_federation.iceberg.gold.orders_net"
+      ],
+      [
+        "trino_federation.iceberg.gold.orders_net",
+        "trino_federation.iceberg.gold.daily_net_revenue"
+      ],
+      [
+        "trino_federation.mysql.commerce.orders",
+        "trino_federation.iceberg.gold.orders_net"
+      ],
+      [
+        "trino_federation.postgres.crm.customers",
+        "trino_federation.iceberg.gold.orders_net"
+      ]
+    ],
+    "columnLineage": [
+      [
+        "csv_files.\"order_adjustments.csv\".adjustment_cents",
+        "trino_federation.iceberg.batch.order_adjustments_load.adjustment_sgd"
+      ],
+      [
+        "csv_files.\"order_adjustments.csv\".adjustment_id",
+        "trino_federation.iceberg.batch.order_adjustments_load.adjustment_id"
+      ],
+      [
+        "csv_files.\"order_adjustments.csv\".order_id",
+        "trino_federation.iceberg.batch.order_adjustments_load.order_id"
+      ],
+      [
+        "csv_files.\"order_adjustments.csv\".reason",
+        "trino_federation.iceberg.batch.order_adjustments_load.reason"
+      ],
+      [
+        "trino_federation.iceberg.batch.order_adjustments_load.adjustment_id",
+        "trino_federation.iceberg.gold.order_adjustments.adjustment_id"
+      ],
+      [
+        "trino_federation.iceberg.batch.order_adjustments_load.adjustment_sgd",
+        "trino_federation.iceberg.gold.order_adjustments.adjustment_sgd"
+      ],
+      [
+        "trino_federation.iceberg.batch.order_adjustments_load.order_id",
+        "trino_federation.iceberg.gold.order_adjustments.order_id"
+      ],
+      [
+        "trino_federation.iceberg.batch.order_adjustments_load.reason",
+        "trino_federation.iceberg.gold.order_adjustments.reason"
+      ],
+      [
+        "trino_federation.iceberg.gold.order_adjustments.adjustment_sgd",
+        "trino_federation.iceberg.gold.orders_net.adjustment_sgd"
+      ],
+      [
+        "trino_federation.iceberg.gold.order_adjustments.adjustment_sgd",
+        "trino_federation.iceberg.gold.orders_net.net_amount"
+      ],
+      [
+        "trino_federation.iceberg.gold.orders_net.adjustment_sgd",
+        "trino_federation.iceberg.gold.daily_net_revenue.adjustments"
+      ],
+      [
+        "trino_federation.iceberg.gold.orders_net.country",
+        "trino_federation.iceberg.gold.daily_net_revenue.country"
+      ],
+      [
+        "trino_federation.iceberg.gold.orders_net.gross_amount",
+        "trino_federation.iceberg.gold.daily_net_revenue.gross_revenue"
+      ],
+      [
+        "trino_federation.iceberg.gold.orders_net.net_amount",
+        "trino_federation.iceberg.gold.daily_net_revenue.net_revenue"
+      ],
+      [
+        "trino_federation.iceberg.gold.orders_net.order_id",
+        "trino_federation.iceberg.gold.daily_net_revenue.completed_orders"
+      ],
+      [
+        "trino_federation.iceberg.gold.orders_net.ordered_at",
+        "trino_federation.iceberg.gold.daily_net_revenue.revenue_date"
+      ],
+      [
+        "trino_federation.mysql.commerce.orders.amount",
+        "trino_federation.iceberg.gold.orders_net.gross_amount"
+      ],
+      [
+        "trino_federation.mysql.commerce.orders.amount",
+        "trino_federation.iceberg.gold.orders_net.net_amount"
+      ],
+      [
+        "trino_federation.mysql.commerce.orders.customer_id",
+        "trino_federation.iceberg.gold.orders_net.customer_id"
+      ],
+      [
+        "trino_federation.mysql.commerce.orders.order_id",
+        "trino_federation.iceberg.gold.orders_net.order_id"
+      ],
+      [
+        "trino_federation.mysql.commerce.orders.ordered_at",
+        "trino_federation.iceberg.gold.orders_net.ordered_at"
+      ],
+      [
+        "trino_federation.mysql.commerce.orders.status",
+        "trino_federation.iceberg.gold.orders_net.status"
+      ],
+      [
+        "trino_federation.postgres.crm.customers.country",
+        "trino_federation.iceberg.gold.orders_net.country"
+      ],
+      [
+        "trino_federation.postgres.crm.customers.customer_name",
+        "trino_federation.iceberg.gold.orders_net.customer_name"
+      ]
+    ],
+    "lineageGraph": {
+      "entity": {
+        "id": "08190f1a-2bc3-48ee-befb-ce54582e8590",
+        "type": "table",
+        "name": "daily_net_revenue",
+        "fullyQualifiedName": "trino_federation.iceberg.gold.daily_net_revenue",
+        "description": "GOLD: Completed-order gross revenue, CSV adjustments and net revenue by date and country. All amounts are SGD.",
+        "displayName": "daily_net_revenue",
+        "deleted": false,
+        "href": "http://localhost:8585/api/v1/tables/08190f1a-2bc3-48ee-befb-ce54582e8590"
+      },
+      "nodes": [
+        {
+          "id": "fa286c3a-f6e6-4ec2-af7f-a02ae6ca6da0",
+          "type": "table",
+          "name": "orders_net",
+          "fullyQualifiedName": "trino_federation.iceberg.gold.orders_net",
+          "description": "GOLD: MySQL orders joined to PostgreSQL customers and CSV adjustments. Adjustments are grouped per order before the left join to preserve order grain.",
+          "displayName": "orders_net",
+          "deleted": false,
+          "href": "http://localhost:8585/api/v1/tables/fa286c3a-f6e6-4ec2-af7f-a02ae6ca6da0"
+        },
+        {
+          "id": "291ac2f4-f418-4a9f-9076-91d7da36a89f",
+          "type": "table",
+          "name": "order_adjustments",
+          "fullyQualifiedName": "trino_federation.iceberg.gold.order_adjustments",
+          "description": "GOLD: Validated CSV order adjustments from the Apache Hop batch. Negative amounts are refunds/discounts; positive amounts are fees. SGD.",
+          "displayName": "order_adjustments",
+          "deleted": false,
+          "href": "http://localhost:8585/api/v1/tables/291ac2f4-f418-4a9f-9076-91d7da36a89f"
+        },
+        {
+          "id": "b66631ea-a134-4dfa-b24e-55e97ad8ac23",
+          "type": "table",
+          "name": "customers",
+          "fullyQualifiedName": "trino_federation.postgres.crm.customers",
+          "description": "RAW: Customer application writes to PostgreSQL operations.crm.customers. Email values use example.test.",
+          "displayName": "customers",
+          "deleted": false,
+          "href": "http://localhost:8585/api/v1/tables/b66631ea-a134-4dfa-b24e-55e97ad8ac23"
+        },
+        {
+          "id": "f4240e22-3908-4b13-a3a0-d308620dae36",
+          "type": "table",
+          "name": "orders",
+          "fullyQualifiedName": "trino_federation.mysql.commerce.orders",
+          "description": "RAW: Order application writes to MySQL commerce.orders. Amounts are SGD; only completed orders contribute to revenue.",
+          "displayName": "orders",
+          "deleted": false,
+          "href": "http://localhost:8585/api/v1/tables/f4240e22-3908-4b13-a3a0-d308620dae36"
+        },
+        {
+          "id": "b8ad9cec-3f78-40dd-b67c-e4a0f2d13eee",
+          "type": "table",
+          "name": "order_adjustments_load",
+          "fullyQualifiedName": "trino_federation.iceberg.batch.order_adjustments_load",
+          "description": "STAGING: Apache Hop reads the CSV, trims/uppercases text and converts cents to SGD. Actual inserts use Trino JDBC. Replaced for each run; not a consumption table.",
+          "displayName": "order_adjustments_load",
+          "deleted": false,
+          "href": "http://localhost:8585/api/v1/tables/b8ad9cec-3f78-40dd-b67c-e4a0f2d13eee"
+        },
+        {
+          "id": "78bab410-cfdf-4656-9fa2-73bd279aea0a",
+          "type": "container",
+          "name": "order_adjustments.csv",
+          "fullyQualifiedName": "csv_files.\"order_adjustments.csv\"",
+          "description": "Raw local CSV mounted into Apache Hop. Columns and lineage come from the executed HPL file. Amounts are signed integer cents. Input SHA-256: 0d6849a4ad329a222a6d03a6ebd7574f08642f91642194a2b8ee9e15a17384cc",
+          "displayName": "Order adjustments (CSV)",
+          "deleted": false,
+          "href": "http://localhost:8585/api/v1/containers/78bab410-cfdf-4656-9fa2-73bd279aea0a"
+        }
+      ],
+      "upstreamEdges": [
+        {
+          "fromEntity": "fa286c3a-f6e6-4ec2-af7f-a02ae6ca6da0",
+          "toEntity": "08190f1a-2bc3-48ee-befb-ce54582e8590",
+          "lineageDetails": {
+            "sqlQuery": "CREATE OR REPLACE TABLE iceberg.gold.daily_net_revenue\nWITH (format = ?, format_version = ?) AS\nSELECT CAST(n.ordered_at AS DATE) AS revenue_date, n.country,\n       SUM(n.gross_amount) AS gross_revenue,\n       SUM(n.adjustment_sgd) AS adjustments,\n       SUM(n.net_amount) AS net_revenue,\n       COUNT(n.order_id) AS completed_orders\nFROM iceberg.gold.orders_net n\nWHERE n.status = ?\nGROUP BY 1, 2",
+            "columnsLineage": [
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.gold.orders_net.adjustment_sgd"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.daily_net_revenue.adjustments"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.gold.orders_net.order_id"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.daily_net_revenue.completed_orders"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.gold.orders_net.country"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.daily_net_revenue.country"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.gold.orders_net.gross_amount"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.daily_net_revenue.gross_revenue"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.gold.orders_net.net_amount"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.daily_net_revenue.net_revenue"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.gold.orders_net.ordered_at"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.daily_net_revenue.revenue_date"
+              }
+            ],
+            "source": "QueryLineage",
+            "createdAt": 1789370419541,
+            "createdBy": "admin",
+            "updatedAt": 1789370419541,
+            "updatedBy": "admin"
+          }
+        },
+        {
+          "fromEntity": "291ac2f4-f418-4a9f-9076-91d7da36a89f",
+          "toEntity": "fa286c3a-f6e6-4ec2-af7f-a02ae6ca6da0",
+          "lineageDetails": {
+            "sqlQuery": "CREATE OR REPLACE TABLE iceberg.gold.orders_net\nWITH (format = ?, format_version = ?) AS\nWITH adjustments AS (\n    SELECT order_id, SUM(adjustment_sgd) AS adjustment_sgd\n    FROM iceberg.gold.order_adjustments\n    GROUP BY order_id\n)\nSELECT o.order_id, o.customer_id, c.customer_name, c.country,\n       o.amount AS gross_amount,\n       COALESCE(a.adjustment_sgd, DECIMAL ?) AS adjustment_sgd,\n       o.amount + COALESCE(a.adjustment_sgd, DECIMAL ?) AS net_amount,\n       o.status, CAST(o.ordered_at AS TIMESTAMP(?)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id\nLEFT JOIN adjustments a ON o.order_id = a.order_id",
+            "columnsLineage": [
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.gold.order_adjustments.adjustment_sgd"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.adjustment_sgd"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.gold.order_adjustments.adjustment_sgd"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.net_amount"
+              }
+            ],
+            "source": "QueryLineage",
+            "createdAt": 1789370419431,
+            "createdBy": "admin",
+            "updatedAt": 1789370419431,
+            "updatedBy": "admin"
+          }
+        },
+        {
+          "fromEntity": "b66631ea-a134-4dfa-b24e-55e97ad8ac23",
+          "toEntity": "fa286c3a-f6e6-4ec2-af7f-a02ae6ca6da0",
+          "lineageDetails": {
+            "sqlQuery": "CREATE OR REPLACE TABLE iceberg.gold.orders_net\nWITH (format = ?, format_version = ?) AS\nWITH adjustments AS (\n    SELECT order_id, SUM(adjustment_sgd) AS adjustment_sgd\n    FROM iceberg.gold.order_adjustments\n    GROUP BY order_id\n)\nSELECT o.order_id, o.customer_id, c.customer_name, c.country,\n       o.amount AS gross_amount,\n       COALESCE(a.adjustment_sgd, DECIMAL ?) AS adjustment_sgd,\n       o.amount + COALESCE(a.adjustment_sgd, DECIMAL ?) AS net_amount,\n       o.status, CAST(o.ordered_at AS TIMESTAMP(?)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id\nLEFT JOIN adjustments a ON o.order_id = a.order_id",
+            "columnsLineage": [
+              {
+                "fromColumns": [
+                  "trino_federation.postgres.crm.customers.country"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.country"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.postgres.crm.customers.customer_name"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.customer_name"
+              }
+            ],
+            "source": "QueryLineage",
+            "createdAt": 1789370419507,
+            "createdBy": "admin",
+            "updatedAt": 1789370419507,
+            "updatedBy": "admin"
+          }
+        },
+        {
+          "fromEntity": "f4240e22-3908-4b13-a3a0-d308620dae36",
+          "toEntity": "fa286c3a-f6e6-4ec2-af7f-a02ae6ca6da0",
+          "lineageDetails": {
+            "sqlQuery": "CREATE OR REPLACE TABLE iceberg.gold.orders_net\nWITH (format = ?, format_version = ?) AS\nWITH adjustments AS (\n    SELECT order_id, SUM(adjustment_sgd) AS adjustment_sgd\n    FROM iceberg.gold.order_adjustments\n    GROUP BY order_id\n)\nSELECT o.order_id, o.customer_id, c.customer_name, c.country,\n       o.amount AS gross_amount,\n       COALESCE(a.adjustment_sgd, DECIMAL ?) AS adjustment_sgd,\n       o.amount + COALESCE(a.adjustment_sgd, DECIMAL ?) AS net_amount,\n       o.status, CAST(o.ordered_at AS TIMESTAMP(?)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id\nLEFT JOIN adjustments a ON o.order_id = a.order_id",
+            "columnsLineage": [
+              {
+                "fromColumns": [
+                  "trino_federation.mysql.commerce.orders.customer_id"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.customer_id"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.mysql.commerce.orders.amount"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.gross_amount"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.mysql.commerce.orders.amount"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.net_amount"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.mysql.commerce.orders.order_id"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.order_id"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.mysql.commerce.orders.ordered_at"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.ordered_at"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.mysql.commerce.orders.status"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.orders_net.status"
+              }
+            ],
+            "source": "QueryLineage",
+            "createdAt": 1789370419467,
+            "createdBy": "admin",
+            "updatedAt": 1789370419467,
+            "updatedBy": "admin"
+          }
+        },
+        {
+          "fromEntity": "b8ad9cec-3f78-40dd-b67c-e4a0f2d13eee",
+          "toEntity": "291ac2f4-f418-4a9f-9076-91d7da36a89f",
+          "lineageDetails": {
+            "sqlQuery": "CREATE OR REPLACE TABLE iceberg.gold.order_adjustments\nWITH (format = ?, format_version = ?) AS\nSELECT adjustment_id, order_id, adjustment_sgd, reason\nFROM iceberg.batch.order_adjustments_load",
+            "columnsLineage": [
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.batch.order_adjustments_load.adjustment_id"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.order_adjustments.adjustment_id"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.batch.order_adjustments_load.adjustment_sgd"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.order_adjustments.adjustment_sgd"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.batch.order_adjustments_load.order_id"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.order_adjustments.order_id"
+              },
+              {
+                "fromColumns": [
+                  "trino_federation.iceberg.batch.order_adjustments_load.reason"
+                ],
+                "toColumn": "trino_federation.iceberg.gold.order_adjustments.reason"
+              }
+            ],
+            "source": "QueryLineage",
+            "createdAt": 1789370419399,
+            "createdBy": "admin",
+            "updatedAt": 1789370419399,
+            "updatedBy": "admin"
+          }
+        },
+        {
+          "fromEntity": "78bab410-cfdf-4656-9fa2-73bd279aea0a",
+          "toEntity": "b8ad9cec-3f78-40dd-b67c-e4a0f2d13eee",
+          "lineageDetails": {
+            "columnsLineage": [
+              {
+                "fromColumns": [
+                  "csv_files.\"order_adjustments.csv\".adjustment_id"
+                ],
+                "toColumn": "trino_federation.iceberg.batch.order_adjustments_load.adjustment_id",
+                "function": "UPPER(TRIM(adjustment_id))"
+              },
+              {
+                "fromColumns": [
+                  "csv_files.\"order_adjustments.csv\".order_id"
+                ],
+                "toColumn": "trino_federation.iceberg.batch.order_adjustments_load.order_id",
+                "function": "order_id"
+              },
+              {
+                "fromColumns": [
+                  "csv_files.\"order_adjustments.csv\".adjustment_cents"
+                ],
+                "toColumn": "trino_federation.iceberg.batch.order_adjustments_load.adjustment_sgd",
+                "function": "(adjustment_cents / 100)"
+              },
+              {
+                "fromColumns": [
+                  "csv_files.\"order_adjustments.csv\".reason"
+                ],
+                "toColumn": "trino_federation.iceberg.batch.order_adjustments_load.reason",
+                "function": "UPPER(TRIM(reason))"
+              }
+            ],
+            "pipeline": {
+              "id": "5e09f5e2-bad0-4850-9e39-f497d4565b7c",
+              "type": "pipeline",
+              "name": "csv_order_adjustments",
+              "fullyQualifiedName": "apache_hop.csv_order_adjustments",
+              "description": "CSVInput \u2192 StringOperations \u2192 Constant \u2192 Calculator \u2192 TableOutput. Trino JDBC 483, autocommit; a validated scratch load is published to gold. Field lineage is extracted from supported HPL transforms, not inferred from INSERT VALUES SQL.",
+              "displayName": "CSV adjustments \u2192 Iceberg (Apache Hop)",
+              "deleted": false
+            },
+            "description": "Extracted from the executed Apache Hop HPL. Last successful run: cbb08c5f-ae7c-4f9a-a9e8-f95c28b2c34b",
+            "source": "PipelineLineage",
+            "createdAt": 1789370414061,
+            "createdBy": "admin",
+            "updatedAt": 1789371131849,
+            "updatedBy": "admin"
+          }
+        }
+      ],
+      "downstreamEdges": []
+    }
+  },
+  "csvUpdatedAndRepeated": {
+    "runId": "4990bfb2-496a-4104-aca2-798b9cdc638e",
+    "csvRows": 4,
+    "totals": {
+      "gross_revenue": "430.00",
+      "adjustments": "-27.50",
+      "net_revenue": "402.50"
+    },
+    "repeatVerification": "PASS: 4 CSV adjustments, six orders, net revenue SGD 402.50, six lineage edges and CSV-to-net-revenue column lineage."
+  },
+  "failureChecks": {
+    "goldSnapshotsBefore": {
+      "order_adjustments": 7789540087960076033,
+      "orders_net": 3137113968645775411,
+      "daily_net_revenue": 5842847993629111944
+    },
+    "checks": [
+      {
+        "case": "malformed-number",
+        "runId": "3234a757-2b5e-4c13-9baa-e7bbbb784884",
+        "hopExitCode": 1,
+        "error": "Apache Hop failed; inspect /home/marki/code/trino-openmetadata-example/.runtime/csv-runs/3234a757-2b5e-4c13-9baa-e7bbbb784884/hop.log",
+        "goldSnapshotsPreserved": true,
+        "pipelineStatus": "Failed"
+      },
+      {
+        "case": "duplicate-id",
+        "runId": "06911fba-f789-4da3-8f22-8592d34d7cf8",
+        "hopExitCode": 0,
+        "error": "Duplicate adjustment IDs after normalization",
+        "goldSnapshotsPreserved": true,
+        "pipelineStatus": "Failed"
+      }
+    ]
+  },
+  "originalUseCaseRegression": {
+    "state": "baseline",
+    "revenueSGD": "430.00",
+    "quality": {
+      "unique_order_id": "Success",
+      "customer_required": "Success",
+      "customer_country_required": "Success",
+      "nonnegative_amount": "Success"
+    },
+    "contractStatus": "Success"
+  },
+  "baselineTrinoJdbcQueries": [
+    {
+      "query_id": "20260914_073158_02365_vn9d2",
+      "state": "FINISHED",
+      "user": "hop_batch",
+      "source": "apache-hop-csv",
+      "created": "2026-09-14 07:31:58.046 UTC",
+      "started": "2026-09-14 07:31:58.061 UTC",
+      "end": "2026-09-14 07:31:58.165 UTC",
+      "query": "EXECUTE IMMEDIATE 'INSERT INTO \"batch\".\"order_adjustments_load\" (\"adjustment_id\", \"order_id\", \"adjustment_sgd\", \"reason\") VALUES ( ?,  ?,  ?,  ?)' USING 'ADJ-001', BIGINT '101', DECIMAL '-15', 'GOODWILL REFUND'"
+    },
+    {
+      "query_id": "20260914_073158_02366_vn9d2",
+      "state": "FINISHED",
+      "user": "hop_batch",
+      "source": "apache-hop-csv",
+      "created": "2026-09-14 07:31:58.175 UTC",
+      "started": "2026-09-14 07:31:58.183 UTC",
+      "end": "2026-09-14 07:31:58.289 UTC",
+      "query": "EXECUTE IMMEDIATE 'INSERT INTO \"batch\".\"order_adjustments_load\" (\"adjustment_id\", \"order_id\", \"adjustment_sgd\", \"reason\") VALUES ( ?,  ?,  ?,  ?)' USING 'ADJ-002', BIGINT '102', DECIMAL '-5', 'PROMOTION'"
+    },
+    {
+      "query_id": "20260914_073159_02367_vn9d2",
+      "state": "FINISHED",
+      "user": "hop_batch",
+      "source": "apache-hop-csv",
+      "created": "2026-09-14 07:31:58.292 UTC",
+      "started": "2026-09-14 07:31:58.300 UTC",
+      "end": "2026-09-14 07:31:58.414 UTC",
+      "query": "EXECUTE IMMEDIATE 'INSERT INTO \"batch\".\"order_adjustments_load\" (\"adjustment_id\", \"order_id\", \"adjustment_sgd\", \"reason\") VALUES ( ?,  ?,  ?,  ?)' USING 'ADJ-003', BIGINT '104', DECIMAL '2.5', 'DELIVERY FEE'"
+    }
+  ],
+  "baselineTrinoPublicationQueries": [
+    {
+      "query_id": "20260914_073149_02362_vn9d2",
+      "state": "FINISHED",
+      "user": "producer",
+      "source": "trino-cli",
+      "created": "2026-09-14 07:31:48.651 UTC",
+      "started": "2026-09-14 07:31:48.652 UTC",
+      "end": "2026-09-14 07:31:48.655 UTC",
+      "query": "CREATE SCHEMA IF NOT EXISTS iceberg.batch\nWITH (location = 's3://warehouse/batch/')"
+    },
+    {
+      "query_id": "20260914_073149_02363_vn9d2",
+      "state": "FINISHED",
+      "user": "producer",
+      "source": "trino-cli",
+      "created": "2026-09-14 07:31:48.663 UTC",
+      "started": "2026-09-14 07:31:48.663 UTC",
+      "end": "2026-09-14 07:31:48.689 UTC",
+      "query": "-- Scratch output: only a validated, completed Hop run is published to gold.\nCREATE OR REPLACE TABLE iceberg.batch.order_adjustments_load (\n    adjustment_id VARCHAR,\n    order_id BIGINT,\n    adjustment_sgd DECIMAL(18, 2),\n    reason VARCHAR\n) WITH (format = 'PARQUET', format_version = 2)"
+    },
+    {
+      "query_id": "20260914_073202_02372_vn9d2",
+      "state": "FINISHED",
+      "user": "producer",
+      "source": "trino-cli",
+      "created": "2026-09-14 07:32:02.151 UTC",
+      "started": "2026-09-14 07:32:02.151 UTC",
+      "end": "2026-09-14 07:32:02.155 UTC",
+      "query": "CREATE SCHEMA IF NOT EXISTS iceberg.gold\nWITH (location = 's3://warehouse/gold/')"
+    },
+    {
+      "query_id": "20260914_073202_02373_vn9d2",
+      "state": "FINISHED",
+      "user": "producer",
+      "source": "trino-cli",
+      "created": "2026-09-14 07:32:02.161 UTC",
+      "started": "2026-09-14 07:32:02.174 UTC",
+      "end": "2026-09-14 07:32:02.274 UTC",
+      "query": "CREATE OR REPLACE TABLE iceberg.gold.order_adjustments\nWITH (format = 'PARQUET', format_version = 2) AS\nSELECT adjustment_id, order_id, adjustment_sgd, reason\nFROM iceberg.batch.order_adjustments_load"
+    },
+    {
+      "query_id": "20260914_073202_02374_vn9d2",
+      "state": "FINISHED",
+      "user": "producer",
+      "source": "trino-cli",
+      "created": "2026-09-14 07:32:02.278 UTC",
+      "started": "2026-09-14 07:32:02.312 UTC",
+      "end": "2026-09-14 07:32:02.446 UTC",
+      "query": "-- All three operational inputs meet here; aggregate adjustments before joining\n-- so multiple adjustments do not multiply the original order amount.\nCREATE OR REPLACE TABLE iceberg.gold.orders_net\nWITH (format = 'PARQUET', format_version = 2) AS\nWITH adjustments AS (\n    SELECT order_id, SUM(adjustment_sgd) AS adjustment_sgd\n    FROM iceberg.gold.order_adjustments\n    GROUP BY order_id\n)\nSELECT o.order_id, o.customer_id, c.customer_name, c.country,\n       o.amount AS gross_amount,\n       COALESCE(a.adjustment_sgd, DECIMAL '0.00') AS adjustment_sgd,\n       o.amount + COALESCE(a.adjustment_sgd, DECIMAL '0.00') AS net_amount,\n       o.status, CAST(o.ordered_at AS TIMESTAMP(6)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id\nLEFT JOIN adjustments a ON o.order_id = a.order_id"
+    },
+    {
+      "query_id": "20260914_073203_02375_vn9d2",
+      "state": "FINISHED",
+      "user": "producer",
+      "source": "trino-cli",
+      "created": "2026-09-14 07:32:02.451 UTC",
+      "started": "2026-09-14 07:32:02.468 UTC",
+      "end": "2026-09-14 07:32:02.555 UTC",
+      "query": "CREATE OR REPLACE TABLE iceberg.gold.daily_net_revenue\nWITH (format = 'PARQUET', format_version = 2) AS\nSELECT CAST(n.ordered_at AS DATE) AS revenue_date, n.country,\n       SUM(n.gross_amount) AS gross_revenue,\n       SUM(n.adjustment_sgd) AS adjustments,\n       SUM(n.net_amount) AS net_revenue,\n       COUNT(n.order_id) AS completed_orders\nFROM iceberg.gold.orders_net n\nWHERE n.status = 'completed'\nGROUP BY 1, 2"
+    }
+  ],
+  "adapterUnitTests": {
+    "passed": 6
+  },
+  "uiVerification": {
+    "fileAndBothOperationalSourcesVisible": true,
+    "columnLayerVisible": true,
+    "screenshot": "csv-lineage.png"
+  }
+}

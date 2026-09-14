@@ -1,0 +1,116 @@
+[
+  {
+    "from": "trino_federation.iceberg.gold.orders_enriched",
+    "to": "trino_federation.iceberg.gold.daily_revenue",
+    "fromEntity": "e639f002-5264-4564-aeb6-240061efc04a",
+    "toEntity": "03a811bc-83bd-4767-a304-4003b7223775",
+    "lineageDetails": {
+      "sqlQuery": "CREATE OR REPLACE TABLE iceberg.gold.daily_revenue\nWITH (format = ?, format_version = ?) AS\nSELECT CAST(e.ordered_at AS DATE) AS revenue_date,\n       e.country,\n       SUM(e.amount) AS revenue,\n       COUNT(e.order_id) AS completed_orders\nFROM iceberg.gold.orders_enriched e\nWHERE e.status = ?\nGROUP BY 1, 2",
+      "columnsLineage": [
+        {
+          "fromColumns": [
+            "trino_federation.iceberg.gold.orders_enriched.amount"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.daily_revenue.revenue"
+        },
+        {
+          "fromColumns": [
+            "trino_federation.iceberg.gold.orders_enriched.country"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.daily_revenue.country"
+        },
+        {
+          "fromColumns": [
+            "trino_federation.iceberg.gold.orders_enriched.order_id"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.daily_revenue.completed_orders"
+        },
+        {
+          "fromColumns": [
+            "trino_federation.iceberg.gold.orders_enriched.ordered_at"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.daily_revenue.revenue_date"
+        }
+      ],
+      "source": "QueryLineage",
+      "createdAt": 1789353816050,
+      "createdBy": "admin",
+      "updatedAt": 1789355218104,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "from": "trino_federation.postgres.crm.customers",
+    "to": "trino_federation.iceberg.gold.orders_enriched",
+    "fromEntity": "b66631ea-a134-4dfa-b24e-55e97ad8ac23",
+    "toEntity": "e639f002-5264-4564-aeb6-240061efc04a",
+    "lineageDetails": {
+      "sqlQuery": "CREATE OR REPLACE TABLE iceberg.gold.orders_enriched\nWITH (format = ?, format_version = ?) AS\nSELECT o.order_id,\n       o.customer_id,\n       c.customer_name,\n       c.country,\n       o.amount,\n       o.status,\n       CAST(o.ordered_at AS TIMESTAMP(?)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id",
+      "columnsLineage": [
+        {
+          "fromColumns": [
+            "trino_federation.postgres.crm.customers.country"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.orders_enriched.country"
+        },
+        {
+          "fromColumns": [
+            "trino_federation.postgres.crm.customers.customer_name"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.orders_enriched.customer_name"
+        }
+      ],
+      "source": "QueryLineage",
+      "createdAt": 1789353816007,
+      "createdBy": "admin",
+      "updatedAt": 1789353816134,
+      "updatedBy": "admin"
+    }
+  },
+  {
+    "from": "trino_federation.mysql.commerce.orders",
+    "to": "trino_federation.iceberg.gold.orders_enriched",
+    "fromEntity": "f4240e22-3908-4b13-a3a0-d308620dae36",
+    "toEntity": "e639f002-5264-4564-aeb6-240061efc04a",
+    "lineageDetails": {
+      "sqlQuery": "CREATE OR REPLACE TABLE iceberg.gold.orders_enriched\nWITH (format = ?, format_version = ?) AS\nSELECT o.order_id,\n       o.customer_id,\n       c.customer_name,\n       c.country,\n       o.amount,\n       o.status,\n       CAST(o.ordered_at AS TIMESTAMP(?)) AS ordered_at\nFROM mysql.commerce.orders o\nLEFT JOIN postgres.crm.customers c ON o.customer_id = c.customer_id",
+      "columnsLineage": [
+        {
+          "fromColumns": [
+            "trino_federation.mysql.commerce.orders.amount"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.orders_enriched.amount"
+        },
+        {
+          "fromColumns": [
+            "trino_federation.mysql.commerce.orders.customer_id"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.orders_enriched.customer_id"
+        },
+        {
+          "fromColumns": [
+            "trino_federation.mysql.commerce.orders.order_id"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.orders_enriched.order_id"
+        },
+        {
+          "fromColumns": [
+            "trino_federation.mysql.commerce.orders.ordered_at"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.orders_enriched.ordered_at"
+        },
+        {
+          "fromColumns": [
+            "trino_federation.mysql.commerce.orders.status"
+          ],
+          "toColumn": "trino_federation.iceberg.gold.orders_enriched.status"
+        }
+      ],
+      "source": "QueryLineage",
+      "createdAt": 1789353815953,
+      "createdBy": "admin",
+      "updatedAt": 1789353816097,
+      "updatedBy": "admin"
+    }
+  }
+]

@@ -1,0 +1,23 @@
+[2026-09-14 03:05:40] DEBUG    {metadata.Ingestion:lineage:75} - Executing lineage query: 
+select "query" as query_text,
+  "user" as user_name,
+  "started" as start_time,
+  "end" as end_time
+from "system"."runtime"."queries"
+WHERE "query" NOT LIKE '/* {"app": "OpenMetadata", %%} */%%'
+AND "query" NOT LIKE '/* {"app": "dbt", %%} */%%'
+AND CAST("started" AS date)  >= date_parse('2026-09-13 00:00:00', '%Y-%m-%d %H:%i:%s')
+AND CAST("started" AS date) < date_parse('2026-09-15 00:00:00', '%Y-%m-%d %H:%i:%s')
+AND "state" = 'FINISHED'
+
+        AND (
+            lower("query") LIKE '%%create%%table%%as%%select%%'
+            OR lower("query") LIKE '%%insert%%into%%select%%'
+            OR lower("query") LIKE '%%update%%'
+            OR lower("query") LIKE '%%merge%%'
+        )
+    
+ORDER BY "started"
+OFFSET 0
+LIMIT 1000
+

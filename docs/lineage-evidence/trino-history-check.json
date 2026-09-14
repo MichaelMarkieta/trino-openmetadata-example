@@ -1,0 +1,6 @@
+{
+  "checkedAtUtc": "2026-09-14T04:32:48.826863+00:00",
+  "sql": "SELECT query_id, state, \"user\", started, \"end\", query\nFROM system.runtime.queries\nWHERE lower(query) LIKE '%create or replace table iceberg.gold.%'\n  AND lower(query) NOT LIKE '%system.runtime.queries%'\nORDER BY created",
+  "records": [],
+  "note": "Read-only inspection; no transformation or lineage ingestion rerun."
+}
